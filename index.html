@@ -65,8 +65,8 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
  <div class="subtitulo">SEU FUTURO COMEÇA AQUI</div>
  <h2>Bem-vindo ao SAVE</h2>
  <p class="pequeno">Organize suas economias.<br>Construa seus objetivos.</p>
- <button class="btn verde" id="irLogin">ACESSAR</button>
- <button class="btn escuro" id="irCadastro">CRIAR CONTA</button>
+ <button class="btn verde" onclick="abrirTela('login')">ACESSAR</button>
+ <button class="btn escuro" onclick="abrirTela('cadastro')">CRIAR CONTA</button>
  <footer>SAVE © 2026</footer>
 </section>
 
@@ -80,7 +80,7 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
   <div class="mensagem" id="msgLogin"></div>
   <button class="btn verde" type="submit">ENTRAR</button>
  </form>
- <button class="voltar" id="voltarLogin">VOLTAR</button>
+ <button class="voltar" onclick="abrirTela('inicio')">VOLTAR</button>
 </section>
 
 <section class="tela" id="cadastro">
@@ -94,10 +94,9 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
   <div class="mensagem" id="msgCadastro"></div>
   <button class="btn verde" type="submit">CRIAR MINHA CONTA</button>
  </form>
- <button class="voltar" id="voltarCadastro">VOLTAR</button>
+ <button class="voltar" onclick="abrirTela('inicio')">VOLTAR</button>
 </section>
 
-<!-- CARTEIRA -->
 <section class="tela" id="painel">
  <header>
   <div class="logo">SAVE<span>.</span></div>
@@ -131,12 +130,10 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
  <div class="card" id="historico">
   <div class="vazio">Nenhuma movimentação ainda.</div>
  </div>
-
  <button class="btn escuro" id="sair">SAIR DA CONTA</button>
  <footer>SAVE © 2026 · CARTEIRA DE DEMONSTRAÇÃO</footer>
 </section>
 
-<!-- GUARDAR / RETIRAR -->
 <section class="tela" id="operacao">
  <div class="logo">SAVE<span>.</span></div>
  <h2 id="tituloOperacao" style="margin:25px 0 10px">Guardar dinheiro</h2>
@@ -146,56 +143,44 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
   <div class="mensagem" id="msgOperacao"></div>
   <button class="btn verde" type="submit">CONFIRMAR</button>
  </form>
- <button class="voltar" id="cancelarOperacao">VOLTAR</button>
+ <button class="voltar" onclick="abrirTela('painel')">VOLTAR</button>
 </section>
 
-<!-- PIX DEMONSTRATIVO -->
 <section class="tela" id="pix">
  <div class="logo">SAVE<span>.</span></div>
  <div class="pix-logo">PIX <span class="pequeno">DEMONSTRATIVO</span></div>
  <h2 style="margin-bottom:10px">Enviar PIX</h2>
  <p class="pequeno">Preencha os dados fictícios da simulação.</p>
-
- <div class="aviso">
-  ATENÇÃO: este PIX é apenas uma demonstração. Não use chaves reais. Nenhum dinheiro será enviado.
- </div>
-
+ <div class="aviso">Este PIX é apenas uma demonstração. Não use chaves reais. Nenhum dinheiro será enviado.</div>
  <form id="formPix">
   <label class="pequeno" for="chavePix">Chave fictícia do destinatário</label>
   <input class="campo" id="chavePix" maxlength="60" placeholder="Ex.: chave-demo-123" required>
-
   <label class="pequeno" for="nomePix">Nome fictício do destinatário</label>
   <input class="campo" id="nomePix" maxlength="40" placeholder="Ex.: Pessoa de demonstração" required>
-
   <label class="pequeno" for="valorPix">Valor da transferência</label>
   <input class="campo" id="valorPix" type="number" min="0.01" step="0.01" placeholder="R$ 0,00" required>
-
   <div class="mensagem" id="msgPix"></div>
   <button class="btn verde" type="submit">CONTINUAR</button>
  </form>
- <button class="voltar" id="cancelarPix">VOLTAR</button>
+ <button class="voltar" onclick="abrirTela('painel')">VOLTAR</button>
 </section>
 
-<!-- CONFIRMAR PIX -->
 <section class="tela" id="confirmarPix">
  <div class="logo">SAVE<span>.</span></div>
  <h2 style="margin:25px 0 10px">Confirmar PIX</h2>
- <p class="pequeno">Confira os dados antes de simular a transferência.</p>
-
+ <p class="pequeno">Confira os dados da simulação.</p>
  <div class="card">
   <div class="detalhe"><span>Destinatário fictício</span><strong id="confirmarNome"></strong></div>
   <div class="detalhe"><span>Chave fictícia</span><strong id="confirmarChave"></strong></div>
   <div class="detalhe"><span>Valor</span><strong id="confirmarValor" class="positivo"></strong></div>
   <div class="detalhe"><span>Seu saldo atual</span><strong id="confirmarSaldo"></strong></div>
  </div>
-
- <div class="aviso">SIMULAÇÃO: ao confirmar, o valor será descontado somente do saldo virtual deste navegador.</div>
+ <div class="aviso">SIMULAÇÃO: o valor será descontado somente do saldo virtual deste navegador.</div>
  <div class="mensagem" id="msgConfirmarPix"></div>
  <button class="btn verde" id="confirmarEnvioPix">CONFIRMAR SIMULAÇÃO</button>
- <button class="voltar" id="voltarPix">VOLTAR E EDITAR</button>
+ <button class="voltar" onclick="abrirTela('pix')">VOLTAR E EDITAR</button>
 </section>
 
-<!-- COMPROVANTE -->
 <section class="tela" id="comprovante">
  <div class="logo">SAVE<span>.</span></div>
  <div class="card comprovante">
@@ -208,10 +193,9 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
   <div class="detalhe"><span>Status</span><strong class="positivo">SIMULAÇÃO CONCLUÍDA</strong></div>
   <div class="aviso">Este documento não comprova uma transferência financeira real.</div>
  </div>
- <button class="btn verde" id="voltarPainelRecibo">VOLTAR À CARTEIRA</button>
+ <button class="btn verde" onclick="abrirTela('painel')">VOLTAR À CARTEIRA</button>
 </section>
 
-<!-- META -->
 <section class="tela" id="meta">
  <div class="logo">SAVE<span>.</span></div>
  <h2 style="margin:25px 0 10px">Minha meta</h2>
@@ -221,10 +205,42 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
   <div class="mensagem" id="msgMeta"></div>
   <button class="btn verde" type="submit">SALVAR META</button>
  </form>
- <button class="voltar" id="cancelarMeta">VOLTAR</button>
+ <button class="voltar" onclick="abrirTela('painel')">VOLTAR</button>
 </section>
 
+<div class="aviso" id="erroSistema" style="display:none"></div>
 </div>
+
+<!-- NAVEGAÇÃO INDEPENDENTE DO FIREBASE -->
+<script>
+window.abrirTela=function(id){
+ document.querySelectorAll(".tela").forEach(function(t){
+  t.classList.remove("ativa");
+ });
+ var tela=document.getElementById(id);
+ if(tela)tela.classList.add("ativa");
+ document.querySelectorAll(".mensagem").forEach(function(el){
+  el.textContent="";
+  el.classList.remove("visivel");
+ });
+};
+
+window.addEventListener("error",function(){
+ var aviso=document.getElementById("erroSistema");
+ if(aviso){
+  aviso.style.display="block";
+  aviso.textContent="O SAVE encontrou um erro ao carregar uma função. Confira sua conexão e tente atualizar a página.";
+ }
+});
+
+window.addEventListener("unhandledrejection",function(){
+ var aviso=document.getElementById("erroSistema");
+ if(aviso){
+  aviso.style.display="block";
+  aviso.textContent="Não foi possível carregar um serviço do SAVE. Confira sua conexão e tente atualizar a página.";
+ }
+});
+</script>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -260,22 +276,13 @@ let dados={
 };
 
 function abrir(id){
- document.querySelectorAll(".tela").forEach(t=>t.classList.remove("ativa"));
- document.getElementById(id).classList.add("ativa");
- limparMensagens();
+ window.abrirTela(id);
 }
 
 function mensagem(id,texto){
  const el=document.getElementById(id);
  el.textContent=texto;
  el.classList.add("visivel");
-}
-
-function limparMensagens(){
- document.querySelectorAll(".mensagem").forEach(el=>{
-  el.textContent="";
-  el.classList.remove("visivel");
- });
 }
 
 function dinheiro(valor){
@@ -359,20 +366,17 @@ function atualizarTela(){
 
   const esquerda=document.createElement("div");
   const titulo=document.createElement("strong");
-
   const nomes={
    guardar:"Valor guardado",
    retirar:"Retirada",
    pix:"PIX demonstrativo enviado"
   };
-
   titulo.textContent=nomes[item.tipo]||"Movimentação";
 
   const data=document.createElement("div");
   data.className="pequeno";
   data.style.marginTop="5px";
   data.textContent=item.data;
-
   esquerda.append(titulo,data);
 
   const valor=document.createElement("strong");
@@ -383,12 +387,6 @@ function atualizarTela(){
   historico.appendChild(linha);
  });
 }
-
-// NAVEGAÇÃO
-document.getElementById("irLogin").onclick=()=>abrir("login");
-document.getElementById("irCadastro").onclick=()=>abrir("cadastro");
-document.getElementById("voltarLogin").onclick=()=>abrir("inicio");
-document.getElementById("voltarCadastro").onclick=()=>abrir("inicio");
 
 // CADASTRO
 document.getElementById("formCadastro").addEventListener("submit",async e=>{
@@ -455,7 +453,13 @@ function prepararOperacao(tipo){
 
 document.getElementById("abrirGuardar").onclick=()=>prepararOperacao("guardar");
 document.getElementById("abrirRetirar").onclick=()=>prepararOperacao("retirar");
-document.getElementById("cancelarOperacao").onclick=()=>abrir("painel");
+document.getElementById("abrirPix").onclick=()=>{
+ document.getElementById("chavePix").value="";
+ document.getElementById("nomePix").value="";
+ document.getElementById("valorPix").value="";
+ pixPendente=null;
+ abrir("pix");
+};
 
 document.getElementById("formOperacao").addEventListener("submit",e=>{
  e.preventDefault();
@@ -471,11 +475,9 @@ document.getElementById("formOperacao").addEventListener("submit",e=>{
   return;
  }
 
- if(tipoOperacao==="guardar"){
-  dados.saldo=Math.round((dados.saldo+valor)*100)/100;
- }else{
-  dados.saldo=Math.round((dados.saldo-valor)*100)/100;
- }
+ dados.saldo=tipoOperacao==="guardar"
+  ?Math.round((dados.saldo+valor)*100)/100
+  :Math.round((dados.saldo-valor)*100)/100;
 
  dados.historico.unshift({
   tipo:tipoOperacao,
@@ -487,16 +489,6 @@ document.getElementById("formOperacao").addEventListener("submit",e=>{
 });
 
 // PIX DEMONSTRATIVO
-document.getElementById("abrirPix").onclick=()=>{
- document.getElementById("chavePix").value="";
- document.getElementById("nomePix").value="";
- document.getElementById("valorPix").value="";
- pixPendente=null;
- abrir("pix");
-};
-
-document.getElementById("cancelarPix").onclick=()=>abrir("painel");
-
 document.getElementById("formPix").addEventListener("submit",e=>{
  e.preventDefault();
 
@@ -508,12 +500,10 @@ document.getElementById("formPix").addEventListener("submit",e=>{
   mensagem("msgPix","Preencha os dados fictícios.");
   return;
  }
-
  if(!Number.isFinite(valor)||valor<=0){
   mensagem("msgPix","Digite um valor válido.");
   return;
  }
-
  if(valor>dados.saldo){
   mensagem("msgPix","Saldo virtual insuficiente.");
   return;
@@ -529,8 +519,6 @@ document.getElementById("formPix").addEventListener("submit",e=>{
  abrir("confirmarPix");
 });
 
-document.getElementById("voltarPix").onclick=()=>abrir("pix");
-
 document.getElementById("confirmarEnvioPix").onclick=()=>{
  if(!pixPendente)return;
 
@@ -541,7 +529,6 @@ document.getElementById("confirmarEnvioPix").onclick=()=>{
 
  const transferencia=pixPendente;
  dados.saldo=Math.round((dados.saldo-transferencia.valor)*100)/100;
-
  const data=new Date().toLocaleString("pt-BR");
 
  dados.historico.unshift({
@@ -554,6 +541,4 @@ document.getElementById("confirmarEnvioPix").onclick=()=>{
 
  if(!salvarDados())return;
 
- document.getElementById("reciboValor").textContent=dinheiro(transferencia.valor);
- document.getElementById("reciboNome").textContent=transferencia.nome;
- document.getElementBy
+ document.getElementById("reciboValor").textContent=dinhe
