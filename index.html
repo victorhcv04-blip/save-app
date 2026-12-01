@@ -5,104 +5,232 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050807">
-<title>SAVE</title>
+<title>SAVE — Acesse sua carteira</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#050807;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
 }
 
-body {
-  background: #050807;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
+.faixas{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
 }
 
-.logo {
-  position: relative;
-  z-index: 5;
-  font-size: 65px;
-  font-weight: 900;
-  letter-spacing: -5px;
-  color: white;
-  animation: aparecer 2s ease forwards;
+.faixa{
+ position:absolute;
+ width:150%;
+ height:2px;
+ background:linear-gradient(90deg,transparent,white,#baffdc,white,transparent);
+ box-shadow:0 0 12px white;
+ transform:rotate(-25deg);
+ animation:passar 4s linear infinite;
+ opacity:0;
 }
 
-.logo span {
-  color: #36d995;
+.faixa:nth-child(1){top:15%;animation-delay:0s}
+.faixa:nth-child(2){top:35%;animation-delay:1s}
+.faixa:nth-child(3){top:55%;animation-delay:2s}
+.faixa:nth-child(4){top:75%;animation-delay:3s}
+
+@keyframes passar{
+ 0%{left:-170%;opacity:0}
+ 20%{opacity:.7}
+ 80%{opacity:.7}
+ 100%{left:170%;opacity:0}
 }
 
-.faixa {
-  position: absolute;
-  width: 160%;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    white,
-    #baffdc,
-    white,
-    transparent
-  );
-  box-shadow: 0 0 15px white;
-  opacity: 0;
-  transform: rotate(-25deg);
-  animation: passar 3s linear infinite;
+.container{
+ position:relative;
+ z-index:2;
+ width:90%;
+ max-width:390px;
+ text-align:center;
+ animation:entrada 1.2s ease;
 }
 
-.faixa:nth-child(1) { top: 10%; animation-delay: 0s; }
-.faixa:nth-child(2) { top: 25%; animation-delay: .5s; }
-.faixa:nth-child(3) { top: 40%; animation-delay: 1s; }
-.faixa:nth-child(4) { top: 55%; animation-delay: 1.5s; }
-.faixa:nth-child(5) { top: 70%; animation-delay: 2s; }
-.faixa:nth-child(6) { top: 85%; animation-delay: 2.5s; }
-
-@keyframes passar {
-  0% {
-    left: -180%;
-    opacity: 0;
-  }
-  20% { opacity: .9; }
-  80% { opacity: .9; }
-  100% {
-    left: 180%;
-    opacity: 0;
-  }
+@keyframes entrada{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes aparecer {
-  0% { opacity: 0; transform: scale(.7); }
-  100% { opacity: 1; transform: scale(1); }
+.logo{
+ font-size:75px;
+ font-weight:900;
+ letter-spacing:-6px;
+ margin-bottom:8px;
 }
 
-.texto {
-  position: absolute;
-  bottom: 12%;
-  color: #36d995;
-  font-size: 11px;
-  letter-spacing: 5px;
+.logo span{color:#36d995}
+
+.subtitulo{
+ color:#9aaca3;
+ font-size:13px;
+ letter-spacing:3px;
+ margin-bottom:55px;
 }
+
+h2{
+ font-size:23px;
+ margin-bottom:12px;
+}
+
+.descricao{
+ color:#91a49a;
+ font-size:14px;
+ margin-bottom:35px;
+ line-height:1.6;
+}
+
+button{
+ width:100%;
+ padding:17px;
+ margin-bottom:15px;
+ border-radius:12px;
+ font-weight:bold;
+ font-size:14px;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.acessar{
+ background:#36d995;
+ color:#06150e;
+ border:none;
+}
+
+.criar{
+ background:transparent;
+ color:white;
+ border:1px solid #36d995;
+}
+
+button:active{transform:scale(.96)}
+
+button:hover{
+ box-shadow:0 0 20px #36d99555;
+}
+
+.rodape{
+ margin-top:35px;
+ color:#53645b;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.tela{
+ display:none;
+}
+
+.tela.ativa{display:block}
+
+.campo{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ background:#111c17;
+ border:1px solid #294438;
+ border-radius:10px;
+ color:white;
+ outline:none;
+}
+
+.voltar{
+ background:transparent;
+ color:#36d995;
+ border:0;
+ margin-top:10px;
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="faixa"></div>
-<div class="faixa"></div>
-<div class="faixa"></div>
-<div class="faixa"></div>
-<div class="faixa"></div>
-<div class="faixa"></div>
+<div class="faixas">
+ <div class="faixa"></div>
+ <div class="faixa"></div>
+ <div class="faixa"></div>
+ <div class="faixa"></div>
+</div>
 
-<div class="logo">SAVE<span>.</span></div>
+<div class="container">
 
-<div class="texto">SEU FUTURO COMEÇA AQUI</div>
+ <section class="tela ativa" id="inicio">
+  <div class="logo">SAVE<span>.</span></div>
+  <div class="subtitulo">SEU FUTURO COMEÇA AQUI</div>
+
+  <h2>Bem-vindo ao SAVE</h2>
+
+  <p class="descricao">
+   Organize suas economias.<br>
+   Construa seus objetivos.
+  </p>
+
+  <button class="acessar" onclick="abrir('login')">
+   ACESSAR
+  </button>
+
+  <button class="criar" onclick="abrir('cadastro')">
+   CRIAR CONTA
+  </button>
+
+  <div class="rodape">SAVE © 2026</div>
+ </section>
+
+ <section class="tela" id="login">
+  <div class="logo">SAVE<span>.</span></div>
+  <h2>Que bom ter você de volta!</h2>
+  <p class="descricao">Entre na sua carteira virtual.</p>
+
+  <input class="campo" type="email" placeholder="Seu e-mail">
+  <input class="campo" type="password" placeholder="Sua senha">
+
+  <button class="acessar" onclick="alert('Login ainda não está conectado. Esta é uma demonstração.')">
+   ENTRAR
+  </button>
+
+  <button class="voltar" onclick="abrir('inicio')">VOLTAR</button>
+ </section>
+
+ <section class="tela" id="cadastro">
+  <div class="logo">SAVE<span>.</span></div>
+  <h2>Crie sua conta</h2>
+  <p class="descricao">Comece sua jornada de economia.</p>
+
+  <input class="campo" type="text" placeholder="Seu nome">
+  <input class="campo" type="email" placeholder="Seu e-mail">
+  <input class="campo" type="password" placeholder="Crie uma senha">
+
+  <button class="acessar" onclick="alert('Cadastro ainda não conectado. Esta é uma demonstração.')">
+   CONTINUAR
+  </button>
+
+  <button class="voltar" onclick="abrir('inicio')">VOLTAR</button>
+ </section>
+
+</div>
+
+<script>
+function abrir(id){
+ document.querySelectorAll('.tela').forEach(t=>{
+  t.classList.remove('ativa');
+ });
+ document.getElementById(id).classList.add('ativa');
+}
+</script>
 
 </body>
 </html>
