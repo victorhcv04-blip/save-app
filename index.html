@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050807">
+<title>SAVE</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050807;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+.logo {
+  position: relative;
+  z-index: 5;
+  font-size: 65px;
+  font-weight: 900;
+  letter-spacing: -5px;
+  color: white;
+  animation: aparecer 2s ease forwards;
+}
+
+.logo span {
+  color: #36d995;
+}
+
+.faixa {
+  position: absolute;
+  width: 160%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    white,
+    #baffdc,
+    white,
+    transparent
+  );
+  box-shadow: 0 0 15px white;
+  opacity: 0;
+  transform: rotate(-25deg);
+  animation: passar 3s linear infinite;
+}
+
+.faixa:nth-child(1) { top: 10%; animation-delay: 0s; }
+.faixa:nth-child(2) { top: 25%; animation-delay: .5s; }
+.faixa:nth-child(3) { top: 40%; animation-delay: 1s; }
+.faixa:nth-child(4) { top: 55%; animation-delay: 1.5s; }
+.faixa:nth-child(5) { top: 70%; animation-delay: 2s; }
+.faixa:nth-child(6) { top: 85%; animation-delay: 2.5s; }
+
+@keyframes passar {
+  0% {
+    left: -180%;
+    opacity: 0;
+  }
+  20% { opacity: .9; }
+  80% { opacity: .9; }
+  100% {
+    left: 180%;
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer {
+  0% { opacity: 0; transform: scale(.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.texto {
+  position: absolute;
+  bottom: 12%;
+  color: #36d995;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="faixa"></div>
+<div class="faixa"></div>
+<div class="faixa"></div>
+<div class="faixa"></div>
+<div class="faixa"></div>
+<div class="faixa"></div>
+
+<div class="logo">SAVE<span>.</span></div>
+
+<div class="texto">SEU FUTURO COMEÇA AQUI</div>
+
+</body>
+</html>
