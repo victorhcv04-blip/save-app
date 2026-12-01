@@ -9,11 +9,7 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:#050807;color:white;font-family:Arial,sans-serif;
- min-height:100vh;padding:25px 16px;
-}
+body{background:#050807;color:white;font-family:Arial,sans-serif;min-height:100vh;padding:25px 16px}
 button,input{font:inherit}
 button{cursor:pointer}
 .app{width:100%;max-width:440px;margin:auto}
@@ -22,127 +18,79 @@ button{cursor:pointer}
 .pequeno{font-size:12px;color:#9aaca3;line-height:1.6}
 .tela{display:none}
 .tela.ativa{display:block}
-
-.campo{
- width:100%;padding:15px;margin:8px 0;
- background:#111c17;border:1px solid #294438;
- border-radius:10px;color:white;outline:none;
-}
+.campo{width:100%;padding:15px;margin:8px 0;background:#111c17;border:1px solid #294438;border-radius:10px;color:white;outline:none}
 .campo:focus{border-color:#36d995}
-
-.btn{
- width:100%;padding:16px;border-radius:11px;
- border:0;font-weight:bold;font-size:13px;
- letter-spacing:1px;margin-top:10px;
-}
+.btn{width:100%;padding:16px;border-radius:11px;border:0;font-weight:bold;font-size:13px;letter-spacing:1px;margin-top:10px}
 .verde{background:#36d995;color:#06150e}
 .escuro{background:#17251d;color:white;border:1px solid #365442}
 .voltar{background:none;color:#36d995;border:0;width:100%;padding:15px}
-
-.mensagem{
- display:none;margin:12px 0;padding:12px;
- border-radius:9px;background:#17251d;
- color:#baffdc;font-size:13px;line-height:1.5;
-}
+.mensagem{display:none;margin:12px 0;padding:12px;border-radius:9px;background:#17251d;color:#baffdc;font-size:13px;line-height:1.5}
 .mensagem.visivel{display:block}
-
 .inicio{text-align:center;padding-top:65px}
 .inicio .logo{font-size:78px}
-.subtitulo{
- color:#9aaca3;font-size:12px;
- letter-spacing:3px;margin:12px 0 45px;
-}
+.subtitulo{color:#9aaca3;font-size:12px;letter-spacing:3px;margin:12px 0 45px}
 .inicio h2{font-size:23px;margin-bottom:12px}
 .inicio .pequeno{margin-bottom:25px}
-
-header{
- display:flex;align-items:center;
- justify-content:space-between;margin-bottom:22px;
-}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 header .logo{font-size:38px}
 .status{color:#36d995;font-size:10px;letter-spacing:1px}
-
-.card{
- background:linear-gradient(135deg,#14251c,#0b120e);
- border:1px solid #294438;border-radius:18px;
- padding:21px;margin:15px 0;
-}
-.saldo{
- font-size:35px;font-weight:bold;color:#36d995;
- margin:12px 0;overflow-wrap:anywhere;
-}
-.acoes{display:flex;gap:10px;margin-top:20px}
-.acoes button{flex:1;margin:0;padding:14px 5px}
-
+.card{background:linear-gradient(135deg,#14251c,#0b120e);border:1px solid #294438;border-radius:18px;padding:21px;margin:15px 0}
+.saldo{font-size:35px;font-weight:bold;color:#36d995;margin:12px 0;overflow-wrap:anywhere}
+.acoes{display:flex;gap:8px;margin-top:20px}
+.acoes button{flex:1;margin:0;padding:14px 3px;font-size:11px}
 .titulo-secao{font-size:17px;margin:25px 0 12px}
 .linha{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.progresso{
- height:10px;background:#26382d;
- border-radius:20px;overflow:hidden;margin:16px 0;
-}
-.barra{
- height:100%;width:0;background:#36d995;
- border-radius:20px;transition:width .3s;
-}
-.movimento{
- display:flex;justify-content:space-between;
- gap:10px;padding:14px 0;
- border-bottom:1px solid #26382d;font-size:13px;
-}
+.progresso{height:10px;background:#26382d;border-radius:20px;overflow:hidden;margin:16px 0}
+.barra{height:100%;width:0;background:#36d995;border-radius:20px;transition:width .3s}
+.movimento{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #26382d;font-size:13px}
 .movimento:last-child{border:0}
 .positivo{color:#36d995}
 .negativo{color:#ff8585}
 .vazio{text-align:center;color:#829087;padding:20px;font-size:13px}
 footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
+.pix-logo{font-size:30px;font-weight:bold;color:#36d995;margin:20px 0}
+.comprovante{text-align:center;padding:25px 15px}
+.comprovante .valor{font-size:32px;color:#36d995;font-weight:bold;margin:20px 0}
+.detalhe{padding:13px 0;border-bottom:1px solid #294438;font-size:13px;overflow-wrap:anywhere}
+.detalhe span{display:block;color:#9aaca3;margin-bottom:5px}
+.aviso{border:1px solid #735d2c;background:#211b0e;color:#f3d99a;padding:12px;border-radius:10px;font-size:11px;line-height:1.5;margin:15px 0}
 </style>
 </head>
 
 <body>
 <div class="app">
 
-<!-- TELA INICIAL -->
 <section class="tela ativa inicio" id="inicio">
  <div class="logo">SAVE<span>.</span></div>
  <div class="subtitulo">SEU FUTURO COMEÇA AQUI</div>
  <h2>Bem-vindo ao SAVE</h2>
  <p class="pequeno">Organize suas economias.<br>Construa seus objetivos.</p>
-
  <button class="btn verde" id="irLogin">ACESSAR</button>
  <button class="btn escuro" id="irCadastro">CRIAR CONTA</button>
  <footer>SAVE © 2026</footer>
 </section>
 
-<!-- LOGIN -->
 <section class="tela" id="login">
  <div class="logo">SAVE<span>.</span></div>
  <h2 style="margin:25px 0 10px">Que bom ter você de volta!</h2>
  <p class="pequeno">Entre na sua carteira virtual.</p>
-
  <form id="formLogin">
-  <input class="campo" id="emailLogin" type="email"
-   placeholder="Seu e-mail" autocomplete="email" required>
-  <input class="campo" id="senhaLogin" type="password"
-   placeholder="Sua senha" autocomplete="current-password" required>
+  <input class="campo" id="emailLogin" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+  <input class="campo" id="senhaLogin" type="password" placeholder="Sua senha" autocomplete="current-password" required>
   <div class="mensagem" id="msgLogin"></div>
   <button class="btn verde" type="submit">ENTRAR</button>
  </form>
  <button class="voltar" id="voltarLogin">VOLTAR</button>
 </section>
 
-<!-- CADASTRO -->
 <section class="tela" id="cadastro">
  <div class="logo">SAVE<span>.</span></div>
  <h2 style="margin:25px 0 10px">Crie sua conta</h2>
  <p class="pequeno">Comece sua jornada de economia.</p>
-
  <form id="formCadastro">
-  <input class="campo" id="nomeCadastro" type="text"
-   placeholder="Seu nome" autocomplete="name" required>
-  <input class="campo" id="emailCadastro" type="email"
-   placeholder="Seu e-mail" autocomplete="email" required>
-  <input class="campo" id="senhaCadastro" type="password"
-   placeholder="Crie uma senha (mínimo 6 caracteres)"
-   autocomplete="new-password" minlength="6" required>
+  <input class="campo" id="nomeCadastro" type="text" placeholder="Seu nome" autocomplete="name" required>
+  <input class="campo" id="emailCadastro" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+  <input class="campo" id="senhaCadastro" type="password" placeholder="Crie uma senha (mínimo 6 caracteres)" autocomplete="new-password" minlength="6" required>
   <div class="mensagem" id="msgCadastro"></div>
   <button class="btn verde" type="submit">CRIAR MINHA CONTA</button>
  </form>
@@ -155,7 +103,6 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
   <div class="logo">SAVE<span>.</span></div>
   <div class="status">● CONTA ATIVA</div>
  </header>
-
  <p class="pequeno" id="saudacao">Olá!</p>
 
  <div class="card">
@@ -164,6 +111,7 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
   <p class="pequeno">Sua evolução começa com um passo.</p>
   <div class="acoes">
    <button class="btn verde" id="abrirGuardar">+ GUARDAR</button>
+   <button class="btn escuro" id="abrirPix">PIX</button>
    <button class="btn escuro" id="abrirRetirar">RETIRAR</button>
   </div>
  </div>
@@ -188,31 +136,88 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
  <footer>SAVE © 2026 · CARTEIRA DE DEMONSTRAÇÃO</footer>
 </section>
 
-<!-- OPERAÇÃO -->
+<!-- GUARDAR / RETIRAR -->
 <section class="tela" id="operacao">
  <div class="logo">SAVE<span>.</span></div>
  <h2 id="tituloOperacao" style="margin:25px 0 10px">Guardar dinheiro</h2>
  <p class="pequeno" id="descricaoOperacao">Adicione um valor fictício.</p>
-
  <form id="formOperacao">
-  <input class="campo" id="valorOperacao" type="number"
-   min="0.01" step="0.01" placeholder="Valor em reais" required>
+  <input class="campo" id="valorOperacao" type="number" min="0.01" step="0.01" placeholder="Valor em reais" required>
   <div class="mensagem" id="msgOperacao"></div>
   <button class="btn verde" type="submit">CONFIRMAR</button>
  </form>
  <button class="voltar" id="cancelarOperacao">VOLTAR</button>
 </section>
 
-<!-- EDITAR META -->
+<!-- PIX DEMONSTRATIVO -->
+<section class="tela" id="pix">
+ <div class="logo">SAVE<span>.</span></div>
+ <div class="pix-logo">PIX <span class="pequeno">DEMONSTRATIVO</span></div>
+ <h2 style="margin-bottom:10px">Enviar PIX</h2>
+ <p class="pequeno">Preencha os dados fictícios da simulação.</p>
+
+ <div class="aviso">
+  ATENÇÃO: este PIX é apenas uma demonstração. Não use chaves reais. Nenhum dinheiro será enviado.
+ </div>
+
+ <form id="formPix">
+  <label class="pequeno" for="chavePix">Chave fictícia do destinatário</label>
+  <input class="campo" id="chavePix" maxlength="60" placeholder="Ex.: chave-demo-123" required>
+
+  <label class="pequeno" for="nomePix">Nome fictício do destinatário</label>
+  <input class="campo" id="nomePix" maxlength="40" placeholder="Ex.: Pessoa de demonstração" required>
+
+  <label class="pequeno" for="valorPix">Valor da transferência</label>
+  <input class="campo" id="valorPix" type="number" min="0.01" step="0.01" placeholder="R$ 0,00" required>
+
+  <div class="mensagem" id="msgPix"></div>
+  <button class="btn verde" type="submit">CONTINUAR</button>
+ </form>
+ <button class="voltar" id="cancelarPix">VOLTAR</button>
+</section>
+
+<!-- CONFIRMAR PIX -->
+<section class="tela" id="confirmarPix">
+ <div class="logo">SAVE<span>.</span></div>
+ <h2 style="margin:25px 0 10px">Confirmar PIX</h2>
+ <p class="pequeno">Confira os dados antes de simular a transferência.</p>
+
+ <div class="card">
+  <div class="detalhe"><span>Destinatário fictício</span><strong id="confirmarNome"></strong></div>
+  <div class="detalhe"><span>Chave fictícia</span><strong id="confirmarChave"></strong></div>
+  <div class="detalhe"><span>Valor</span><strong id="confirmarValor" class="positivo"></strong></div>
+  <div class="detalhe"><span>Seu saldo atual</span><strong id="confirmarSaldo"></strong></div>
+ </div>
+
+ <div class="aviso">SIMULAÇÃO: ao confirmar, o valor será descontado somente do saldo virtual deste navegador.</div>
+ <div class="mensagem" id="msgConfirmarPix"></div>
+ <button class="btn verde" id="confirmarEnvioPix">CONFIRMAR SIMULAÇÃO</button>
+ <button class="voltar" id="voltarPix">VOLTAR E EDITAR</button>
+</section>
+
+<!-- COMPROVANTE -->
+<section class="tela" id="comprovante">
+ <div class="logo">SAVE<span>.</span></div>
+ <div class="card comprovante">
+  <div class="pix-logo">SAVE PIX</div>
+  <h2>Comprovante de simulação</h2>
+  <div class="valor" id="reciboValor"></div>
+  <div class="detalhe"><span>Destinatário fictício</span><strong id="reciboNome"></strong></div>
+  <div class="detalhe"><span>Chave fictícia</span><strong id="reciboChave"></strong></div>
+  <div class="detalhe"><span>Data</span><strong id="reciboData"></strong></div>
+  <div class="detalhe"><span>Status</span><strong class="positivo">SIMULAÇÃO CONCLUÍDA</strong></div>
+  <div class="aviso">Este documento não comprova uma transferência financeira real.</div>
+ </div>
+ <button class="btn verde" id="voltarPainelRecibo">VOLTAR À CARTEIRA</button>
+</section>
+
+<!-- META -->
 <section class="tela" id="meta">
  <div class="logo">SAVE<span>.</span></div>
  <h2 style="margin:25px 0 10px">Minha meta</h2>
-
  <form id="formMeta">
-  <input class="campo" id="nomeMetaInput" maxlength="40"
-   placeholder="Nome da meta" required>
-  <input class="campo" id="valorMetaInput" type="number"
-   min="0.01" step="0.01" placeholder="Valor da meta" required>
+  <input class="campo" id="nomeMetaInput" maxlength="40" placeholder="Nome da meta" required>
+  <input class="campo" id="valorMetaInput" type="number" min="0.01" step="0.01" placeholder="Valor da meta" required>
   <div class="mensagem" id="msgMeta"></div>
   <button class="btn verde" type="submit">SALVAR META</button>
  </form>
@@ -222,15 +227,13 @@ footer{text-align:center;color:#53645b;font-size:10px;margin:25px 0}
 </div>
 
 <script type="module">
-import {initializeApp} from
- "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
  getAuth,createUserWithEmailAndPassword,
  signInWithEmailAndPassword,updateProfile,
  onAuthStateChanged,signOut
-} from
- "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyDfytdaBa5XClANFDGI5GDhAwKsjPP_2Tg",
@@ -247,6 +250,7 @@ const auth=getAuth(app);
 
 let usuarioAtual=null;
 let tipoOperacao="guardar";
+let pixPendente=null;
 
 let dados={
  saldo:0,
@@ -256,9 +260,7 @@ let dados={
 };
 
 function abrir(id){
- document.querySelectorAll(".tela").forEach(t=>{
-  t.classList.remove("ativa");
- });
+ document.querySelectorAll(".tela").forEach(t=>t.classList.remove("ativa"));
  document.getElementById(id).classList.add("ativa");
  limparMensagens();
 }
@@ -296,7 +298,6 @@ function traduzirErro(erro){
  return erros[erro.code]||"Não foi possível concluir. Tente novamente.";
 }
 
-// DADOS DE CADA CONTA NESTE NAVEGADOR
 function chaveDados(){
  return "save_demo_"+usuarioAtual.uid;
 }
@@ -304,29 +305,19 @@ function chaveDados(){
 function carregarDados(){
  try{
   const salvo=localStorage.getItem(chaveDados());
-
   if(salvo){
    const recebido=JSON.parse(salvo);
    dados={
     saldo:Number(recebido.saldo)||0,
     meta:Number(recebido.meta)||500,
     nomeMeta:recebido.nomeMeta||"Minha primeira meta",
-    historico:Array.isArray(recebido.historico)
-     ?recebido.historico:[]
+    historico:Array.isArray(recebido.historico)?recebido.historico:[]
    };
   }else{
-   dados={
-    saldo:0,meta:500,
-    nomeMeta:"Minha primeira meta",
-    historico:[]
-   };
+   dados={saldo:0,meta:500,nomeMeta:"Minha primeira meta",historico:[]};
   }
  }catch{
-  dados={
-   saldo:0,meta:500,
-   nomeMeta:"Minha primeira meta",
-   historico:[]
-  };
+  dados={saldo:0,meta:500,nomeMeta:"Minha primeira meta",historico:[]};
  }
  atualizarTela();
 }
@@ -335,22 +326,20 @@ function salvarDados(){
  try{
   localStorage.setItem(chaveDados(),JSON.stringify(dados));
   atualizarTela();
+  return true;
  }catch{
   alert("Não foi possível salvar os dados neste navegador.");
+  return false;
  }
 }
 
 function atualizarTela(){
  document.getElementById("saldo").textContent=dinheiro(dados.saldo);
  document.getElementById("nomeMeta").textContent=dados.nomeMeta;
- document.getElementById("metaTexto").textContent=
-  "Meta: "+dinheiro(dados.meta);
- document.getElementById("progressoTexto").textContent=
-  dinheiro(dados.saldo)+" guardados";
+ document.getElementById("metaTexto").textContent="Meta: "+dinheiro(dados.meta);
+ document.getElementById("progressoTexto").textContent=dinheiro(dados.saldo)+" guardados";
 
- const porcentagem=dados.meta>0
-  ?Math.min(100,(dados.saldo/dados.meta)*100):0;
-
+ const porcentagem=dados.meta>0?Math.min(100,(dados.saldo/dados.meta)*100):0;
  document.getElementById("barra").style.width=porcentagem+"%";
 
  const historico=document.getElementById("historico");
@@ -370,7 +359,14 @@ function atualizarTela(){
 
   const esquerda=document.createElement("div");
   const titulo=document.createElement("strong");
-  titulo.textContent=item.tipo==="guardar"?"Valor guardado":"Retirada";
+
+  const nomes={
+   guardar:"Valor guardado",
+   retirar:"Retirada",
+   pix:"PIX demonstrativo enviado"
+  };
+
+  titulo.textContent=nomes[item.tipo]||"Movimentação";
 
   const data=document.createElement("div");
   data.className="pequeno";
@@ -397,16 +393,12 @@ document.getElementById("voltarCadastro").onclick=()=>abrir("inicio");
 // CADASTRO
 document.getElementById("formCadastro").addEventListener("submit",async e=>{
  e.preventDefault();
-
  const botao=e.submitter;
  const nome=document.getElementById("nomeCadastro").value.trim();
  const email=document.getElementById("emailCadastro").value.trim();
  const senha=document.getElementById("senhaCadastro").value;
 
- if(!nome){
-  mensagem("msgCadastro","Digite seu nome.");
-  return;
- }
+ if(!nome){mensagem("msgCadastro","Digite seu nome.");return;}
 
  botao.disabled=true;
  botao.textContent="CRIANDO CONTA...";
@@ -424,7 +416,6 @@ document.getElementById("formCadastro").addEventListener("submit",async e=>{
 // LOGIN
 document.getElementById("formLogin").addEventListener("submit",async e=>{
  e.preventDefault();
-
  const botao=e.submitter;
  const email=document.getElementById("emailLogin").value.trim();
  const senha=document.getElementById("senhaLogin").value;
@@ -444,10 +435,8 @@ document.getElementById("formLogin").addEventListener("submit",async e=>{
 // SESSÃO
 onAuthStateChanged(auth,usuario=>{
  usuarioAtual=usuario;
-
  if(usuario){
-  document.getElementById("saudacao").textContent=
-   "Olá, "+(usuario.displayName||"usuário")+"!";
+  document.getElementById("saudacao").textContent="Olá, "+(usuario.displayName||"usuário")+"!";
   carregarDados();
   abrir("painel");
  }else{
@@ -458,34 +447,19 @@ onAuthStateChanged(auth,usuario=>{
 // GUARDAR E RETIRAR
 function prepararOperacao(tipo){
  tipoOperacao=tipo;
-
- document.getElementById("tituloOperacao").textContent=
-  tipo==="guardar"?"Guardar dinheiro":"Retirar dinheiro";
-
- document.getElementById("descricaoOperacao").textContent=
-  tipo==="guardar"
-   ?"Adicione um valor fictício à sua carteira."
-   :"Retire um valor fictício da sua carteira.";
-
+ document.getElementById("tituloOperacao").textContent=tipo==="guardar"?"Guardar dinheiro":"Retirar dinheiro";
+ document.getElementById("descricaoOperacao").textContent=tipo==="guardar"?"Adicione um valor fictício à sua carteira.":"Retire um valor fictício da sua carteira.";
  document.getElementById("valorOperacao").value="";
  abrir("operacao");
 }
 
-document.getElementById("abrirGuardar").onclick=
- ()=>prepararOperacao("guardar");
-
-document.getElementById("abrirRetirar").onclick=
- ()=>prepararOperacao("retirar");
-
-document.getElementById("cancelarOperacao").onclick=
- ()=>abrir("painel");
+document.getElementById("abrirGuardar").onclick=()=>prepararOperacao("guardar");
+document.getElementById("abrirRetirar").onclick=()=>prepararOperacao("retirar");
+document.getElementById("cancelarOperacao").onclick=()=>abrir("painel");
 
 document.getElementById("formOperacao").addEventListener("submit",e=>{
  e.preventDefault();
-
- const valor=Math.round(
-  Number(document.getElementById("valorOperacao").value)*100
- )/100;
+ const valor=Math.round(Number(document.getElementById("valorOperacao").value)*100)/100;
 
  if(!Number.isFinite(valor)||valor<=0){
   mensagem("msgOperacao","Digite um valor válido.");
@@ -505,46 +479,81 @@ document.getElementById("formOperacao").addEventListener("submit",e=>{
 
  dados.historico.unshift({
   tipo:tipoOperacao,
-  valor:valor,
+  valor,
   data:new Date().toLocaleString("pt-BR")
  });
 
- salvarDados();
- abrir("painel");
+ if(salvarDados())abrir("painel");
 });
 
-// META
-document.getElementById("editarMeta").onclick=()=>{
- document.getElementById("nomeMetaInput").value=dados.nomeMeta;
- document.getElementById("valorMetaInput").value=dados.meta;
- abrir("meta");
+// PIX DEMONSTRATIVO
+document.getElementById("abrirPix").onclick=()=>{
+ document.getElementById("chavePix").value="";
+ document.getElementById("nomePix").value="";
+ document.getElementById("valorPix").value="";
+ pixPendente=null;
+ abrir("pix");
 };
 
-document.getElementById("cancelarMeta").onclick=
- ()=>abrir("painel");
+document.getElementById("cancelarPix").onclick=()=>abrir("painel");
 
-document.getElementById("formMeta").addEventListener("submit",e=>{
+document.getElementById("formPix").addEventListener("submit",e=>{
  e.preventDefault();
 
- const nome=document.getElementById("nomeMetaInput").value.trim();
- const valor=Number(document.getElementById("valorMetaInput").value);
+ const chave=document.getElementById("chavePix").value.trim();
+ const nome=document.getElementById("nomePix").value.trim();
+ const valor=Math.round(Number(document.getElementById("valorPix").value)*100)/100;
 
- if(!nome||!Number.isFinite(valor)||valor<=0){
-  mensagem("msgMeta","Preencha os dados corretamente.");
+ if(!chave||!nome){
+  mensagem("msgPix","Preencha os dados fictícios.");
   return;
  }
 
- dados.nomeMeta=nome;
- dados.meta=Math.round(valor*100)/100;
- salvarDados();
- abrir("painel");
+ if(!Number.isFinite(valor)||valor<=0){
+  mensagem("msgPix","Digite um valor válido.");
+  return;
+ }
+
+ if(valor>dados.saldo){
+  mensagem("msgPix","Saldo virtual insuficiente.");
+  return;
+ }
+
+ pixPendente={chave,nome,valor};
+
+ document.getElementById("confirmarNome").textContent=nome;
+ document.getElementById("confirmarChave").textContent=chave;
+ document.getElementById("confirmarValor").textContent=dinheiro(valor);
+ document.getElementById("confirmarSaldo").textContent=dinheiro(dados.saldo);
+
+ abrir("confirmarPix");
 });
 
-// SAIR
-document.getElementById("sair").onclick=async()=>{
- await signOut(auth);
-};
-</script>
-</body>
-  </html>
-  
+document.getElementById("voltarPix").onclick=()=>abrir("pix");
+
+document.getElementById("confirmarEnvioPix").onclick=()=>{
+ if(!pixPendente)return;
+
+ if(pixPendente.valor>dados.saldo){
+  mensagem("msgConfirmarPix","Saldo virtual insuficiente.");
+  return;
+ }
+
+ const transferencia=pixPendente;
+ dados.saldo=Math.round((dados.saldo-transferencia.valor)*100)/100;
+
+ const data=new Date().toLocaleString("pt-BR");
+
+ dados.historico.unshift({
+  tipo:"pix",
+  valor:transferencia.valor,
+  nome:transferencia.nome,
+  chave:transferencia.chave,
+  data
+ });
+
+ if(!salvarDados())return;
+
+ document.getElementById("reciboValor").textContent=dinheiro(transferencia.valor);
+ document.getElementById("reciboNome").textContent=transferencia.nome;
+ document.getElementBy
