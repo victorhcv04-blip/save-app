@@ -5,40 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050807">
-<title>SAVE — Acesse sua carteira</title>
+<title>SAVE — Sua carteira virtual</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
- background:#050807;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- overflow:hidden;
+ background:#050807;color:white;font-family:Arial,sans-serif;
+ min-height:100vh;display:flex;justify-content:center;
+ align-items:center;overflow-x:hidden;padding:20px 0;
 }
 
-.faixas{
- position:fixed;
- inset:0;
- overflow:hidden;
- pointer-events:none;
-}
-
+.faixas{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .faixa{
- position:absolute;
- width:150%;
- height:2px;
+ position:absolute;width:150%;height:2px;
  background:linear-gradient(90deg,transparent,white,#baffdc,white,transparent);
- box-shadow:0 0 12px white;
- transform:rotate(-25deg);
- animation:passar 4s linear infinite;
- opacity:0;
+ box-shadow:0 0 12px white;transform:rotate(-25deg);
+ animation:passar 4s linear infinite;opacity:0;
 }
-
 .faixa:nth-child(1){top:15%;animation-delay:0s}
 .faixa:nth-child(2){top:35%;animation-delay:1s}
 .faixa:nth-child(3){top:55%;animation-delay:2s}
@@ -52,108 +36,68 @@ body{
 }
 
 .container{
- position:relative;
- z-index:2;
- width:90%;
- max-width:390px;
- text-align:center;
- animation:entrada 1.2s ease;
+ position:relative;z-index:2;width:90%;
+ max-width:390px;text-align:center;
+ animation:entrada 1s ease;
 }
-
 @keyframes entrada{
  from{opacity:0;transform:translateY(25px)}
  to{opacity:1;transform:translateY(0)}
 }
 
 .logo{
- font-size:75px;
- font-weight:900;
- letter-spacing:-6px;
- margin-bottom:8px;
+ font-size:75px;font-weight:900;
+ letter-spacing:-6px;margin-bottom:8px;
 }
-
 .logo span{color:#36d995}
 
 .subtitulo{
- color:#9aaca3;
- font-size:13px;
- letter-spacing:3px;
- margin-bottom:55px;
+ color:#9aaca3;font-size:13px;
+ letter-spacing:3px;margin-bottom:45px;
 }
-
-h2{
- font-size:23px;
- margin-bottom:12px;
-}
-
+h2{font-size:23px;margin-bottom:12px}
 .descricao{
- color:#91a49a;
- font-size:14px;
- margin-bottom:35px;
- line-height:1.6;
+ color:#91a49a;font-size:14px;
+ margin-bottom:25px;line-height:1.6;
 }
 
 button{
- width:100%;
- padding:17px;
- margin-bottom:15px;
- border-radius:12px;
- font-weight:bold;
- font-size:14px;
- letter-spacing:2px;
- cursor:pointer;
- transition:.25s;
+ width:100%;padding:16px;margin-bottom:13px;
+ border-radius:12px;font-weight:bold;font-size:14px;
+ letter-spacing:2px;cursor:pointer;transition:.25s;
 }
-
-.acessar{
- background:#36d995;
- color:#06150e;
- border:none;
-}
-
-.criar{
- background:transparent;
- color:white;
- border:1px solid #36d995;
-}
-
-button:active{transform:scale(.96)}
-
-button:hover{
- box-shadow:0 0 20px #36d99555;
-}
+.acessar{background:#36d995;color:#06150e;border:none}
+.criar{background:transparent;color:white;border:1px solid #36d995}
+button:hover{box-shadow:0 0 20px #36d99555}
+button:disabled{opacity:.5;cursor:wait}
 
 .rodape{
- margin-top:35px;
- color:#53645b;
- font-size:11px;
- letter-spacing:2px;
+ margin-top:30px;color:#53645b;
+ font-size:11px;letter-spacing:2px;
 }
 
-.tela{
- display:none;
-}
-
+.tela{display:none}
 .tela.ativa{display:block}
 
 .campo{
- width:100%;
- padding:15px;
- margin:9px 0;
- background:#111c17;
- border:1px solid #294438;
- border-radius:10px;
- color:white;
- outline:none;
+ width:100%;padding:15px;margin:8px 0;
+ background:#111c17;border:1px solid #294438;
+ border-radius:10px;color:white;outline:none;
+ font-size:15px;
 }
+.campo:focus{border-color:#36d995}
 
 .voltar{
- background:transparent;
- color:#36d995;
- border:0;
- margin-top:10px;
+ background:transparent;color:#36d995;
+ border:0;margin-top:8px;
 }
 
+.mensagem{
+ display:none;margin:12px 0 18px;padding:12px;
+ border-radius:9px;font-size:13px;line-height:1.5;
+ background:#15251c;color:#baffdc;
+}
+.mensagem.visivel{display:block}
 </style>
 </head>
 
@@ -173,19 +117,13 @@ button:hover{
   <div class="subtitulo">SEU FUTURO COMEÇA AQUI</div>
 
   <h2>Bem-vindo ao SAVE</h2>
-
   <p class="descricao">
    Organize suas economias.<br>
    Construa seus objetivos.
   </p>
 
-  <button class="acessar" onclick="abrir('login')">
-   ACESSAR
-  </button>
-
-  <button class="criar" onclick="abrir('cadastro')">
-   CRIAR CONTA
-  </button>
+  <button class="acessar" id="irLogin">ACESSAR</button>
+  <button class="criar" id="irCadastro">CRIAR CONTA</button>
 
   <div class="rodape">SAVE © 2026</div>
  </section>
@@ -195,14 +133,18 @@ button:hover{
   <h2>Que bom ter você de volta!</h2>
   <p class="descricao">Entre na sua carteira virtual.</p>
 
-  <input class="campo" type="email" placeholder="Seu e-mail">
-  <input class="campo" type="password" placeholder="Sua senha">
+  <form id="formLogin">
+   <input class="campo" id="emailLogin" type="email"
+    placeholder="Seu e-mail" autocomplete="email" required>
 
-  <button class="acessar" onclick="alert('Login ainda não está conectado. Esta é uma demonstração.')">
-   ENTRAR
-  </button>
+   <input class="campo" id="senhaLogin" type="password"
+    placeholder="Sua senha" autocomplete="current-password" required>
 
-  <button class="voltar" onclick="abrir('inicio')">VOLTAR</button>
+   <div class="mensagem" id="msgLogin" role="status"></div>
+   <button class="acessar" type="submit">ENTRAR</button>
+  </form>
+
+  <button class="voltar" id="voltarLogin">VOLTAR</button>
  </section>
 
  <section class="tela" id="cadastro">
@@ -210,26 +152,187 @@ button:hover{
   <h2>Crie sua conta</h2>
   <p class="descricao">Comece sua jornada de economia.</p>
 
-  <input class="campo" type="text" placeholder="Seu nome">
-  <input class="campo" type="email" placeholder="Seu e-mail">
-  <input class="campo" type="password" placeholder="Crie uma senha">
+  <form id="formCadastro">
+   <input class="campo" id="nomeCadastro" type="text"
+    placeholder="Seu nome" autocomplete="name" required>
 
-  <button class="acessar" onclick="alert('Cadastro ainda não conectado. Esta é uma demonstração.')">
-   CONTINUAR
-  </button>
+   <input class="campo" id="emailCadastro" type="email"
+    placeholder="Seu e-mail" autocomplete="email" required>
 
-  <button class="voltar" onclick="abrir('inicio')">VOLTAR</button>
+   <input class="campo" id="senhaCadastro" type="password"
+    placeholder="Crie uma senha (mínimo 6 caracteres)"
+    autocomplete="new-password" minlength="6" required>
+
+   <div class="mensagem" id="msgCadastro" role="status"></div>
+   <button class="acessar" type="submit">CRIAR MINHA CONTA</button>
+  </form>
+
+  <button class="voltar" id="voltarCadastro">VOLTAR</button>
+ </section>
+
+ <section class="tela" id="painel">
+  <div class="logo">SAVE<span>.</span></div>
+  <div class="subtitulo">SUA CARTEIRA VIRTUAL</div>
+
+  <h2 id="boasVindas">Bem-vindo!</h2>
+  <p class="descricao">
+   Sua conta foi conectada com sucesso.<br>
+   Esta é a área inicial da sua carteira virtual.
+  </p>
+
+  <div class="mensagem visivel">
+   Conta conectada ao Firebase Auth.
+  </div>
+
+  <button class="criar" id="sair">SAIR DA CONTA</button>
+  <div class="rodape">SAVE © 2026</div>
  </section>
 
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from
+ "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ updateProfile,
+ onAuthStateChanged,
+ signOut
+} from
+ "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+// CONFIGURAÇÃO DO PROJETO FIREBASE
+const firebaseConfig = {
+ apiKey: "AIzaSyDfytdaBa5XClANFDGI5GDhAwKsjPP_2Tg",
+ authDomain: "save-app-4c67d.firebaseapp.com",
+ projectId: "save-app-4c67d",
+ storageBucket: "save-app-4c67d.firebasestorage.app",
+ messagingSenderId: "887018738987",
+ appId: "1:887018738987:web:1153cc6caa390b11f1e16e",
+ measurementId: "G-DKBB8T0Q4X"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
 function abrir(id){
- document.querySelectorAll('.tela').forEach(t=>{
-  t.classList.remove('ativa');
+ document.querySelectorAll(".tela").forEach(t=>{
+  t.classList.remove("ativa");
  });
- document.getElementById(id).classList.add('ativa');
+ document.getElementById(id).classList.add("ativa");
+ limparMensagens();
 }
+
+function mostrarMensagem(id,texto){
+ const elemento=document.getElementById(id);
+ elemento.textContent=texto;
+ elemento.classList.add("visivel");
+}
+
+function limparMensagens(){
+ document.querySelectorAll(".mensagem").forEach(m=>{
+  m.textContent="";
+  m.classList.remove("visivel");
+ });
+}
+
+function traduzirErro(erro){
+ const erros={
+  "auth/email-already-in-use":"Este e-mail já possui uma conta.",
+  "auth/invalid-email":"Digite um endereço de e-mail válido.",
+  "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
+  "auth/invalid-credential":"E-mail ou senha incorretos.",
+  "auth/user-disabled":"Esta conta está desativada.",
+  "auth/too-many-requests":"Muitas tentativas. Aguarde um pouco.",
+  "auth/network-request-failed":"Verifique sua conexão com a internet.",
+  "auth/operation-not-allowed":"O login por e-mail ainda não está habilitado.",
+  "auth/unauthorized-domain":"Este endereço do site não está autorizado no Firebase."
+ };
+ return erros[erro.code] || "Não foi possível concluir. Tente novamente.";
+}
+
+// NAVEGAÇÃO
+document.getElementById("irLogin").addEventListener("click",()=>abrir("login"));
+document.getElementById("irCadastro").addEventListener("click",()=>abrir("cadastro"));
+document.getElementById("voltarLogin").addEventListener("click",()=>abrir("inicio"));
+document.getElementById("voltarCadastro").addEventListener("click",()=>abrir("inicio"));
+
+// CADASTRO
+document.getElementById("formCadastro").addEventListener("submit",async(e)=>{
+ e.preventDefault();
+
+ const botao=e.submitter;
+ const nome=document.getElementById("nomeCadastro").value.trim();
+ const email=document.getElementById("emailCadastro").value.trim();
+ const senha=document.getElementById("senhaCadastro").value;
+
+ if(!nome){
+  mostrarMensagem("msgCadastro","Digite seu nome.");
+  return;
+ }
+
+ botao.disabled=true;
+ botao.textContent="CRIANDO CONTA...";
+
+ try{
+  const resultado=await createUserWithEmailAndPassword(auth,email,senha);
+
+  await updateProfile(resultado.user,{
+   displayName:nome
+  });
+
+  mostrarMensagem("msgCadastro","Conta criada com sucesso!");
+
+ }catch(erro){
+  mostrarMensagem("msgCadastro",traduzirErro(erro));
+  botao.disabled=false;
+  botao.textContent="CRIAR MINHA CONTA";
+ }
+});
+
+// LOGIN
+document.getElementById("formLogin").addEventListener("submit",async(e)=>{
+ e.preventDefault();
+
+ const botao=e.submitter;
+ const email=document.getElementById("emailLogin").value.trim();
+ const senha=document.getElementById("senhaLogin").value;
+
+ botao.disabled=true;
+ botao.textContent="ENTRANDO...";
+
+ try{
+  await signInWithEmailAndPassword(auth,email,senha);
+ }catch(erro){
+  mostrarMensagem("msgLogin",traduzirErro(erro));
+  botao.disabled=false;
+  botao.textContent="ENTRAR";
+ }
+});
+
+// SESSÃO DO USUÁRIO
+onAuthStateChanged(auth,(usuario)=>{
+ if(usuario){
+  const nome=usuario.displayName || "usuário";
+  document.getElementById("boasVindas").textContent=
+   "Olá, "+nome+"!";
+  abrir("painel");
+ }else{
+  abrir("inicio");
+ }
+});
+
+// SAIR
+document.getElementById("sair").addEventListener("click",async()=>{
+ try{
+  await signOut(auth);
+ }catch(erro){
+  alert("Não foi possível sair. Tente novamente.");
+ }
+});
 </script>
 
 </body>
