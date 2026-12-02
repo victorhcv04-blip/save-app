@@ -3,123 +3,403 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AB FINANCE — Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>AB FINANCE</title>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;background:#080808;color:white;
- font-family:Arial,sans-serif;min-height:100vh;
- display:grid;place-items:center;padding:20px
+  background:#080808;color:white;
+  font-family:Arial,sans-serif;min-height:100vh;
 }
-main{
- width:100%;max-width:420px;background:#171717;
- border:1px solid #333;border-radius:18px;padding:25px
+.screen{
+  display:none;min-height:100vh;
+  align-items:center;justify-content:center;padding:22px;
 }
-h1{text-align:center}
-h1 span{color:#ed1930}
-p{color:#aaa;line-height:1.5}
-label{display:block;margin:15px 0 7px}
+.screen.active{display:flex}
+.container{width:100%;max-width:430px}
+.logo{
+  text-align:center;font-size:38px;
+  font-weight:900;letter-spacing:2px;
+}
+.logo span{color:#ed1930}
+.subtitle{
+  text-align:center;color:#aaa;
+  margin-top:12px;line-height:1.5;
+}
+.card{
+  background:#171717;border:1px solid #303030;
+  border-radius:20px;padding:25px;margin-top:25px;
+}
+h2{font-size:24px;margin-bottom:10px}
+.description{color:#aaa;line-height:1.5}
+label{
+  display:block;margin:17px 0 8px;
+  color:#ddd;font-size:14px;
+}
 input{
- width:100%;padding:14px;border-radius:9px;
- border:1px solid #444;background:#080808;
- color:white;font-size:16px
+  width:100%;padding:15px;border-radius:10px;
+  border:1px solid #444;background:#090909;
+  color:white;font-size:16px;outline:none;
 }
+input:focus{border-color:#ed1930}
 button{
- width:100%;padding:15px;margin-top:20px;
- background:#e50920;color:white;border:0;
- border-radius:9px;font-weight:bold;font-size:16px
+  width:100%;padding:15px;margin-top:14px;
+  border:0;border-radius:10px;
+  background:#e50920;color:white;
+  font-weight:bold;font-size:15px;
+  cursor:pointer;
 }
-button:disabled{opacity:.6}
-#mensagem{margin-top:15px;line-height:1.5}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#292929}
+.message{
+  margin-top:14px;font-size:14px;
+  line-height:1.5;overflow-wrap:anywhere;
+}
+.error{color:#ff6878}
+.success{color:#55dc91}
+.link{
+  color:#ff4054;font-weight:bold;
+  cursor:pointer;text-decoration:underline;
+}
+.small{
+  color:#aaa;text-align:center;
+  font-size:14px;margin-top:19px;
+}
+.dashboard-title{
+  font-size:26px;margin:25px 0 10px;
+}
+.balance{
+  background:linear-gradient(135deg,#a90016,#ed1930);
+  padding:25px;border-radius:16px;margin-top:20px;
+}
+.balance h2{font-size:32px;margin-top:10px}
+.notice{
+  color:#aaa;font-size:12px;
+  line-height:1.5;margin-top:20px;
+}
+@keyframes entrada{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.container{animation:entrada .5s ease}
 </style>
 </head>
+
 <body>
-<main>
-<h1>AB <span>FINANCE</span></h1>
-<p>Entre na sua conta existente.</p>
 
-<form id="loginForm">
-<label for="email">E-mail</label>
-<input id="email" type="email" required placeholder="Seu e-mail">
+<!-- TELA INICIAL -->
+<section id="inicio" class="screen active">
+  <div class="container">
+    <div class="logo">AB <span>FINANCE</span></div>
+    <p class="subtitle">
+      Organize seu dinheiro.<br>
+      Planeje seu futuro.
+    </p>
 
-<label for="senha">Senha</label>
-<input id="senha" type="password" required placeholder="Sua senha">
+    <div class="card">
+      <h2>Bem-vindo!</h2>
+      <p class="description">
+        Acesse sua conta ou crie uma nova para começar.
+      </p>
 
-<button id="acessar" type="submit">ACESSAR CONTA</button>
-</form>
+      <button id="irLogin">ACESSAR CONTA</button>
+      <button id="irCadastro" class="secondary">CRIAR CONTA</button>
+    </div>
+  </div>
+</section>
 
-<div id="mensagem" role="status"></div>
-</main>
+<!-- TELA DE LOGIN -->
+<section id="login" class="screen">
+  <div class="container">
+    <div class="logo">AB <span>FINANCE</span></div>
+
+    <div class="card">
+      <h2>Entrar na conta</h2>
+      <p class="description">Digite seus dados de acesso.</p>
+
+      <form id="formLogin">
+        <label for="loginEmail">E-mail</label>
+        <input id="loginEmail" type="email"
+          autocomplete="email" required placeholder="seu@email.com">
+
+        <label for="loginSenha">Senha</label>
+        <input id="loginSenha" type="password"
+          autocomplete="current-password" required placeholder="Sua senha">
+
+        <button id="botaoLogin" type="submit">ACESSAR CONTA</button>
+      </form>
+
+      <div id="mensagemLogin" class="message"></div>
+
+      <p class="small">
+        Ainda não tem conta?
+        <span class="link" id="linkCadastro">Criar conta</span>
+      </p>
+
+      <button class="secondary" id="voltarLogin">VOLTAR</button>
+    </div>
+  </div>
+</section>
+
+<!-- TELA DE CADASTRO -->
+<section id="cadastro" class="screen">
+  <div class="container">
+    <div class="logo">AB <span>FINANCE</span></div>
+
+    <div class="card">
+      <h2>Criar conta</h2>
+      <p class="description">Cadastre seus dados para começar.</p>
+
+      <form id="formCadastro">
+        <label for="cadNome">Nome</label>
+        <input id="cadNome" type="text"
+          maxlength="40" required placeholder="Seu nome">
+
+        <label for="cadEmail">E-mail</label>
+        <input id="cadEmail" type="email"
+          autocomplete="email" required placeholder="seu@email.com">
+
+        <label for="cadSenha">Senha</label>
+        <input id="cadSenha" type="password"
+          minlength="6" autocomplete="new-password"
+          required placeholder="Mínimo de 6 caracteres">
+
+        <button id="botaoCadastro" type="submit">CRIAR CONTA</button>
+      </form>
+
+      <div id="mensagemCadastro" class="message"></div>
+
+      <p class="small">
+        Já tem conta?
+        <span class="link" id="linkLogin">Entrar</span>
+      </p>
+
+      <button class="secondary" id="voltarCadastro">VOLTAR</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAINEL APÓS LOGIN -->
+<section id="painel" class="screen">
+  <div class="container">
+    <div class="logo">AB <span>FINANCE</span></div>
+
+    <div class="card">
+      <h2 class="dashboard-title">Acesso confirmado!</h2>
+      <p class="description" id="nomeUsuario">
+        Bem-vindo ao AB FINANCE.
+      </p>
+
+      <div class="balance">
+        <p>AB FINANCE</p>
+        <h2>Olá!</h2>
+        <p>Seu acesso foi realizado com sucesso.</p>
+      </div>
+
+      <p class="notice">
+        Esta é a primeira versão do painel. O saldo e as operações
+        financeiras serão integrados na próxima etapa.
+      </p>
+
+      <button id="botaoSair">SAIR DA CONTA</button>
+    </div>
+  </div>
+</section>
 
 <script type="module">
-import {initializeApp}
+
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+/* FIREBASE DO PROJETO SAVE */
 const firebaseConfig = {
- apiKey: "AIzaSyDfytdaBa5XClANFDGI5GDhAwKsjPP_2Tg",
- authDomain: "save-app-4c67d.firebaseapp.com",
- projectId: "save-app-4c67d",
- storageBucket: "save-app-4c67d.firebasestorage.app",
- messagingSenderId: "887018738987",
- appId: "1:887018738987:web:1153cc6caa390b11f1e16e",
- measurementId: "G-DKBB8T0Q4X"
+  apiKey: "AIzaSyDfytdaBa5XClANFDGI5GDhAwKsjPP_2Tg",
+  authDomain: "save-app-4c67d.firebaseapp.com",
+  projectId: "save-app-4c67d",
+  storageBucket: "save-app-4c67d.firebasestorage.app",
+  messagingSenderId: "887018738987",
+  appId: "1:887018738987:web:1153cc6caa390b11f1e16e",
+  measurementId: "G-DKBB8T0Q4X"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const formulario = document.getElementById("loginForm");
-const botao = document.getElementById("acessar");
-const mensagem = document.getElementById("mensagem");
+/* NAVEGAÇÃO ENTRE TELAS */
 
-formulario.addEventListener("submit",async function(event){
- event.preventDefault();
+const telas = document.querySelectorAll(".screen");
 
- const email = document.getElementById("email").value.trim();
- const senha = document.getElementById("senha").value;
+function abrirTela(nome){
+  telas.forEach(tela => tela.classList.remove("active"));
+  document.getElementById(nome).classList.add("active");
+}
 
- botao.disabled = true;
- botao.textContent = "ACESSANDO...";
- mensagem.style.color = "white";
- mensagem.textContent = "Verificando sua conta...";
+document.getElementById("irLogin").addEventListener("click",()=>{
+  document.getElementById("mensagemLogin").textContent="";
+  abrirTela("login");
+});
 
- try{
-  const resultado = await signInWithEmailAndPassword(
-   auth,email,senha
-  );
+document.getElementById("irCadastro").addEventListener("click",()=>{
+  document.getElementById("mensagemCadastro").textContent="";
+  abrirTela("cadastro");
+});
 
-  mensagem.style.color = "#55dc91";
-  mensagem.textContent =
-   "Login realizado! Bem-vindo, " +
-   (resultado.user.displayName || resultado.user.email);
+document.getElementById("voltarLogin").addEventListener("click",()=>{
+  abrirTela("inicio");
+});
 
-  botao.textContent = "ACESSO CONFIRMADO";
+document.getElementById("voltarCadastro").addEventListener("click",()=>{
+  abrirTela("inicio");
+});
 
- }catch(erro){
+document.getElementById("linkCadastro").addEventListener("click",()=>{
+  document.getElementById("mensagemCadastro").textContent="";
+  abrirTela("cadastro");
+});
+
+document.getElementById("linkLogin").addEventListener("click",()=>{
+  document.getElementById("mensagemLogin").textContent="";
+  abrirTela("login");
+});
+
+/* MENSAGENS DE ERRO */
+
+function mensagemErro(erro){
   const erros = {
-   "auth/invalid-email":"E-mail inválido.",
-   "auth/invalid-credential":"E-mail ou senha incorretos.",
-   "auth/user-disabled":"Esta conta está desativada.",
-   "auth/too-many-requests":"Muitas tentativas. Aguarde um pouco.",
-   "auth/network-request-failed":"Verifique sua conexão.",
-   "auth/unauthorized-domain":"Domínio não autorizado no Firebase."
+    "auth/invalid-email":"E-mail inválido.",
+    "auth/user-not-found":"Conta não encontrada.",
+    "auth/wrong-password":"Senha incorreta.",
+    "auth/invalid-credential":"E-mail ou senha incorretos.",
+    "auth/email-already-in-use":"Este e-mail já está cadastrado. Tente acessar sua conta.",
+    "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
+    "auth/network-request-failed":"Verifique sua conexão com a internet.",
+    "auth/operation-not-allowed":"Ative E-mail/senha no Firebase.",
+    "auth/unauthorized-domain":"Este domínio não está autorizado no Firebase.",
+    "auth/too-many-requests":"Muitas tentativas. Aguarde um pouco."
   };
 
-  mensagem.style.color = "#ff6978";
-  mensagem.textContent =
-   erros[erro.code] || "Erro: " + erro.code;
+  return erros[erro.code] || "Não foi possível concluir: " + erro.code;
+}
 
-  botao.disabled = false;
-  botao.textContent = "ACESSAR CONTA";
- }
+/* CADASTRO */
+
+document.getElementById("formCadastro")
+.addEventListener("submit",async(event)=>{
+  event.preventDefault();
+
+  const nome = document.getElementById("cadNome").value.trim();
+  const email = document.getElementById("cadEmail").value.trim();
+  const senha = document.getElementById("cadSenha").value;
+
+  const botao = document.getElementById("botaoCadastro");
+  const mensagem = document.getElementById("mensagemCadastro");
+
+  if(nome.length < 2){
+    mensagem.className="message error";
+    mensagem.textContent="Digite um nome válido.";
+    return;
+  }
+
+  botao.disabled=true;
+  botao.textContent="CRIANDO CONTA...";
+  mensagem.textContent="Conectando ao Firebase...";
+
+  try{
+    const resultado = await createUserWithEmailAndPassword(
+      auth,email,senha
+    );
+
+    await updateProfile(resultado.user,{
+      displayName:nome
+    });
+
+    mensagem.className="message success";
+    mensagem.textContent="Conta criada com sucesso!";
+
+    // O Firebase também mantém o usuário autenticado.
+    abrirTela("painel");
+
+  }catch(erro){
+    mensagem.className="message error";
+    mensagem.textContent=mensagemErro(erro);
+  }finally{
+    botao.disabled=false;
+    botao.textContent="CRIAR CONTA";
+  }
 });
+
+/* LOGIN */
+
+document.getElementById("formLogin")
+.addEventListener("submit",async(event)=>{
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const senha = document.getElementById("loginSenha").value;
+
+  const botao = document.getElementById("botaoLogin");
+  const mensagem = document.getElementById("mensagemLogin");
+
+  botao.disabled=true;
+  botao.textContent="ACESSANDO...";
+  mensagem.className="message";
+  mensagem.textContent="Verificando sua conta...";
+
+  try{
+    await signInWithEmailAndPassword(auth,email,senha);
+
+    mensagem.className="message success";
+    mensagem.textContent="Login realizado com sucesso!";
+
+    // A mudança de autenticação abre o painel.
+
+  }catch(erro){
+    mensagem.className="message error";
+    mensagem.textContent=mensagemErro(erro);
+  }finally{
+    botao.disabled=false;
+    botao.textContent="ACESSAR CONTA";
+  }
+});
+
+/* ESTADO DA CONTA */
+
+onAuthStateChanged(auth,(usuario)=>{
+  if(usuario){
+    document.getElementById("nomeUsuario").textContent =
+      "Bem-vindo, " +
+      (usuario.displayName || usuario.email) +
+      "! Sua conta está conectada.";
+
+    abrirTela("painel");
+  }else{
+    abrirTela("inicio");
+  }
+});
+
+/* SAIR */
+
+document.getElementById("botaoSair").addEventListener("click",async()=>{
+  try{
+    await signOut(auth);
+    abrirTela("inicio");
+  }catch(erro){
+    alert("Não foi possível sair da conta. Tente novamente.");
+  }
+});
+
 </script>
-</main>
 </body>
 </html>
