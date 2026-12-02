@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AB FINANCE — Cadastro</title>
+<title>AB FINANCE — Login</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -32,30 +32,24 @@ button{
 }
 button:disabled{opacity:.6}
 #mensagem{margin-top:15px;line-height:1.5}
-.voltar{background:#333}
 </style>
 </head>
 <body>
 <main>
 <h1>AB <span>FINANCE</span></h1>
-<p>Crie sua conta para acessar o aplicativo.</p>
+<p>Entre na sua conta existente.</p>
 
-<form id="cadastroForm">
-<label for="nome">Nome</label>
-<input id="nome" required maxlength="40" placeholder="Seu nome">
-
+<form id="loginForm">
 <label for="email">E-mail</label>
-<input id="email" type="email" required placeholder="seu@email.com">
+<input id="email" type="email" required placeholder="Seu e-mail">
 
 <label for="senha">Senha</label>
-<input id="senha" type="password" minlength="6"
-required placeholder="Mínimo de 6 caracteres">
+<input id="senha" type="password" required placeholder="Sua senha">
 
-<button id="criarConta" type="submit">CRIAR CONTA</button>
+<button id="acessar" type="submit">ACESSAR CONTA</button>
 </form>
 
 <div id="mensagem" role="status"></div>
-<button class="voltar" onclick="location.reload()">RECARREGAR</button>
 </main>
 
 <script type="module">
@@ -64,11 +58,9 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
  getAuth,
- createUserWithEmailAndPassword,
- updateProfile
+ signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// Configuração do projeto Firebase SAVE
 const firebaseConfig = {
  apiKey: "AIzaSyDfytdaBa5XClANFDGI5GDhAwKsjPP_2Tg",
  authDomain: "save-app-4c67d.firebaseapp.com",
@@ -82,65 +74,52 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const formulario = document.getElementById("cadastroForm");
-const botao = document.getElementById("criarConta");
+const formulario = document.getElementById("loginForm");
+const botao = document.getElementById("acessar");
 const mensagem = document.getElementById("mensagem");
 
-formulario.addEventListener("submit", async function(event){
+formulario.addEventListener("submit",async function(event){
  event.preventDefault();
 
- const nome = document.getElementById("nome").value.trim();
  const email = document.getElementById("email").value.trim();
  const senha = document.getElementById("senha").value;
 
- mensagem.style.color = "#ff6978";
-
- if(nome.length < 2){
-  mensagem.textContent = "Digite seu nome corretamente.";
-  return;
- }
-
- if(senha.length < 6){
-  mensagem.textContent = "A senha precisa ter pelo menos 6 caracteres.";
-  return;
- }
-
  botao.disabled = true;
- botao.textContent = "CRIANDO CONTA...";
- mensagem.style.color = "#ffffff";
- mensagem.textContent = "Conectando ao Firebase...";
+ botao.textContent = "ACESSANDO...";
+ mensagem.style.color = "white";
+ mensagem.textContent = "Verificando sua conta...";
 
  try{
-  const resultado = await createUserWithEmailAndPassword(
+  const resultado = await signInWithEmailAndPassword(
    auth,email,senha
   );
 
-  await updateProfile(resultado.user,{
-   displayName:nome
-  });
-
   mensagem.style.color = "#55dc91";
-  mensagem.textContent = "Conta criada com sucesso!";
+  mensagem.textContent =
+   "Login realizado! Bem-vindo, " +
+   (resultado.user.displayName || resultado.user.email);
 
-  botao.textContent = "CONTA CRIADA";
+  botao.textContent = "ACESSO CONFIRMADO";
 
  }catch(erro){
   const erros = {
-   "auth/email-already-in-use":"Este e-mail já está cadastrado.",
    "auth/invalid-email":"E-mail inválido.",
-   "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
-   "auth/network-request-failed":"Verifique sua conexão com a internet.",
-   "auth/operation-not-allowed":"Ative E-mail/senha no Firebase Authentication.",
-   "auth/unauthorized-domain":"Adicione o domínio do site aos domínios autorizados do Firebase."
+   "auth/invalid-credential":"E-mail ou senha incorretos.",
+   "auth/user-disabled":"Esta conta está desativada.",
+   "auth/too-many-requests":"Muitas tentativas. Aguarde um pouco.",
+   "auth/network-request-failed":"Verifique sua conexão.",
+   "auth/unauthorized-domain":"Domínio não autorizado no Firebase."
   };
 
+  mensagem.style.color = "#ff6978";
   mensagem.textContent =
    erros[erro.code] || "Erro: " + erro.code;
 
   botao.disabled = false;
-  botao.textContent = "CRIAR CONTA";
+  botao.textContent = "ACESSAR CONTA";
  }
 });
 </script>
+</main>
 </body>
 </html>
