@@ -5,11 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>AB FINANCE V4</title>
+<title>AB FINANCE</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 :root{
  --red:#e50920;
  --bg:#080808;
@@ -17,130 +16,48 @@
  --muted:#aaa;
  --green:#55dc91;
 }
-
 body{
  background:var(--bg);
  color:white;
  font-family:Arial,sans-serif;
  min-height:100vh;
- overflow-x:hidden;
- position:relative;
- isolation:isolate;
 }
-
-/* LUZ VERMELHA ANIMADA */
-body::before,
-body::after{
- content:"";
- position:fixed;
- z-index:-1;
- pointer-events:none;
- width:650px;
- height:650px;
- border-radius:50%;
- filter:blur(85px);
- opacity:.75;
-}
-
-body::before{
- top:-220px;
- left:-300px;
- background:radial-gradient(
-  circle,
-  rgba(229,9,32,.38),
-  rgba(229,9,32,.12) 40%,
-  transparent 70%
- );
- animation:luzUm 10s ease-in-out infinite alternate;
-}
-
-body::after{
- bottom:-280px;
- right:-300px;
- background:radial-gradient(
-  circle,
-  rgba(180,0,25,.32),
-  rgba(229,9,32,.10) 45%,
-  transparent 70%
- );
- animation:luzDois 12s ease-in-out infinite alternate;
-}
-
-@keyframes luzUm{
- 0%{transform:translate(0,0) scale(.8)}
- 50%{transform:translate(75vw,25vh) scale(1.15)}
- 100%{transform:translate(20vw,65vh) scale(.9)}
-}
-
-@keyframes luzDois{
- 0%{transform:translate(0,0) scale(1)}
- 50%{transform:translate(-70vw,-30vh) scale(.8)}
- 100%{transform:translate(-15vw,-65vh) scale(1.2)}
-}
-
 .screen{
  display:none;
  min-height:100vh;
  padding:20px;
- position:relative;
- z-index:1;
 }
-
 .screen.active{
  display:flex;
  align-items:center;
  justify-content:center;
 }
-
-.container{
- width:100%;
- max-width:850px;
- margin:auto;
-}
-
+.container{width:100%;max-width:850px;margin:auto}
 .auth{max-width:430px}
-
 .logo{
  text-align:center;
  font-size:32px;
  font-weight:900;
  letter-spacing:2px;
 }
-
 .logo span{color:var(--red)}
-
 .subtitle{
  color:var(--muted);
  text-align:center;
  margin:12px 0;
  line-height:1.5;
 }
-
 .card{
- background:rgba(23,23,23,.91);
- backdrop-filter:blur(12px);
- border:1px solid #383838;
+ background:var(--panel);
+ border:1px solid #303030;
  border-radius:17px;
  padding:22px;
  margin-top:17px;
- box-shadow:0 8px 35px rgba(0,0,0,.25);
 }
-
 h2{font-size:23px;margin-bottom:10px}
 h3{font-size:17px}
-
-.muted{
- color:var(--muted);
- font-size:13px;
- line-height:1.5;
-}
-
-label{
- display:block;
- margin:15px 0 7px;
- font-size:14px;
-}
-
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;margin:15px 0 7px;font-size:14px}
 input{
  width:100%;
  padding:14px;
@@ -151,9 +68,7 @@ input{
  font-size:16px;
  outline:none;
 }
-
 input:focus{border-color:var(--red)}
-
 button{
  border:0;
  border-radius:10px;
@@ -162,30 +77,14 @@ button{
  color:white;
  font-weight:bold;
  cursor:pointer;
- transition:transform .2s,background .2s;
 }
-
-button:active{transform:scale(.97)}
 button:disabled{opacity:.5}
-
 .full{width:100%;margin-top:13px}
 .secondary{background:#292929}
-
-.message{
- font-size:13px;
- margin-top:12px;
- line-height:1.5;
-}
-
+.message{font-size:13px;margin-top:12px;line-height:1.5}
 .error{color:#ff6978}
 .success{color:var(--green)}
-
-.link{
- color:#ff4658;
- text-decoration:underline;
- cursor:pointer;
-}
-
+.link{color:#ff4658;text-decoration:underline;cursor:pointer}
 .header{
  display:flex;
  justify-content:space-between;
@@ -193,52 +92,38 @@ button:disabled{opacity:.5}
  gap:10px;
  margin-bottom:20px;
 }
-
 .header .logo{font-size:23px}
 .header button{background:#292929;padding:10px 14px}
-
 .balance{
  background:linear-gradient(130deg,#9c0016,#e50920);
  padding:24px;
  border-radius:17px;
  margin:15px 0;
- box-shadow:0 8px 35px rgba(229,9,32,.2);
 }
-
 .balance small{opacity:.8}
 .balance h1{font-size:35px;margin:12px 0}
 .balance button{background:white;color:#a80017;padding:9px 13px}
-
 .actions{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:10px;
  margin:15px 0;
 }
-
 .action{
- background:rgba(25,25,25,.94);
- border:1px solid #444;
+ background:#191919;
+ border:1px solid #333;
  padding:18px 5px;
  text-align:center;
  min-height:90px;
 }
-
-.action span{
- display:block;
- font-size:25px;
- margin-bottom:8px;
-}
-
+.action span{display:block;font-size:25px;margin-bottom:8px}
 .action:active{background:#333}
-
 .row{
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:10px;
 }
-
 .goalbar{
  height:9px;
  background:#333;
@@ -246,14 +131,11 @@ button:disabled{opacity:.5}
  overflow:hidden;
  margin:13px 0;
 }
-
 .goalbar div{
  height:100%;
  width:0;
  background:var(--red);
- transition:width .4s;
 }
-
 .history-item{
  display:flex;
  justify-content:space-between;
@@ -261,17 +143,10 @@ button:disabled{opacity:.5}
  padding:13px 0;
  border-bottom:1px solid #333;
 }
-
 .history-item:last-child{border:0}
 .positive{color:var(--green)}
 .negative{color:#ff5264}
-
-.empty{
- text-align:center;
- color:#888;
- padding:18px;
-}
-
+.empty{text-align:center;color:#888;padding:18px}
 .notice{
  padding:12px;
  background:#29200d;
@@ -282,13 +157,7 @@ button:disabled{opacity:.5}
  line-height:1.5;
  margin-top:16px;
 }
-
-.loading{
- text-align:center;
- color:#aaa;
- padding:25px;
-}
-
+.loading{text-align:center;color:#aaa;padding:25px}
 @media(max-width:450px){
  .screen{padding:14px}
  .balance h1{font-size:30px}
@@ -296,16 +165,12 @@ button:disabled{opacity:.5}
  .action{font-size:12px}
  .header .logo{font-size:19px}
 }
-
-@media(prefers-reduced-motion:reduce){
- body::before,body::after{animation:none}
- button{transition:none}
-}
 </style>
 </head>
 
 <body>
 
+<!-- CARREGAMENTO -->
 <section id="carregando" class="screen active">
  <div class="container auth">
   <div class="logo">AB <span>FINANCE</span></div>
@@ -313,6 +178,7 @@ button:disabled{opacity:.5}
  </div>
 </section>
 
+<!-- INÍCIO -->
 <section id="inicio" class="screen">
  <div class="container auth">
   <div class="logo">AB <span>FINANCE</span></div>
@@ -326,6 +192,7 @@ button:disabled{opacity:.5}
  </div>
 </section>
 
+<!-- LOGIN -->
 <section id="login" class="screen">
  <div class="container auth">
   <div class="logo">AB <span>FINANCE</span></div>
@@ -347,6 +214,7 @@ button:disabled{opacity:.5}
  </div>
 </section>
 
+<!-- CADASTRO -->
 <section id="cadastro" class="screen">
  <div class="container auth">
   <div class="logo">AB <span>FINANCE</span></div>
@@ -370,6 +238,7 @@ button:disabled{opacity:.5}
  </div>
 </section>
 
+<!-- PAINEL -->
 <section id="painel" class="screen">
  <div class="container">
   <div class="header">
@@ -421,6 +290,7 @@ button:disabled{opacity:.5}
  </div>
 </section>
 
+<!-- GUARDAR / RETIRAR -->
 <section id="operacao" class="screen">
  <div class="container auth">
   <div class="logo">AB <span>FINANCE</span></div>
@@ -436,6 +306,7 @@ button:disabled{opacity:.5}
  </div>
 </section>
 
+<!-- PIX -->
 <section id="pixTela" class="screen">
  <div class="container auth">
   <div class="logo">AB <span>FINANCE</span></div>
@@ -448,7 +319,7 @@ button:disabled{opacity:.5}
    <input id="pixChave" placeholder="Chave de demonstração">
    <label>Valor</label>
    <input id="pixValor" type="number" min="0.01" step="0.01" placeholder="0,00">
-   <div class="notice">Não envia PIX real nem transfere dinheiro.</div>
+   <div class="notice">Não envia PIX real nem transfere dinheiro para outra pessoa.</div>
    <button class="full" id="confirmarPix">SIMULAR PIX</button>
    <div id="erroPix" class="message error"></div>
    <button class="full secondary" id="cancelarPix">VOLTAR</button>
@@ -456,6 +327,7 @@ button:disabled{opacity:.5}
  </div>
 </section>
 
+<!-- META -->
 <section id="metaTela" class="screen">
  <div class="container auth">
   <div class="logo">AB <span>FINANCE</span></div>
@@ -472,6 +344,7 @@ button:disabled{opacity:.5}
  </div>
 </section>
 
+<!-- HISTÓRICO -->
 <section id="historico" class="screen">
  <div class="container">
   <div class="header">
@@ -498,6 +371,7 @@ import {
  signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+/* CONFIGURAÇÃO FIREBASE */
 const firebaseConfig={
  apiKey:"AIzaSyDfytdaBa5XClANFDGI5GDhAwKsjPP_2Tg",
  authDomain:"save-app-4c67d.firebaseapp.com",
@@ -687,6 +561,7 @@ $("formCadastro").addEventListener("submit",async e=>{
   const cred=await createUserWithEmailAndPassword(
    auth,email,senha
   );
+
   await updateProfile(cred.user,{displayName:nome});
  }catch(erro){
   msg.className="message error";
@@ -879,12 +754,17 @@ onAuthStateChanged(auth,novoUsuario=>{
  }
 });
 
-/* ERROS */
+/* ERROS VISÍVEIS */
 window.addEventListener("error",evento=>{
  $("status").textContent=
   "Erro ao carregar: "+evento.message;
 });
 
-window.addEventListener("unhandledrejection",()=>{
+window.addEventListener("unhandledrejection",evento=>{
  $("status").textContent=
-  "Falha na conexão ou n
+  "Falha na conexão ou no carregamento do aplicativo.";
+});
+</script>
+
+</body>
+</html>
