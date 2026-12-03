@@ -3,403 +3,769 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>AB FINANCE</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --red:#e50920;
+ --bg:#080808;
+ --panel:#171717;
+ --muted:#aaa;
+ --green:#55dc91;
+}
 body{
-  background:#080808;color:white;
-  font-family:Arial,sans-serif;min-height:100vh;
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
 .screen{
-  display:none;min-height:100vh;
-  align-items:center;justify-content:center;padding:22px;
+ display:none;
+ min-height:100vh;
+ padding:20px;
 }
-.screen.active{display:flex}
-.container{width:100%;max-width:430px}
+.screen.active{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.container{width:100%;max-width:850px;margin:auto}
+.auth{max-width:430px}
 .logo{
-  text-align:center;font-size:38px;
-  font-weight:900;letter-spacing:2px;
+ text-align:center;
+ font-size:32px;
+ font-weight:900;
+ letter-spacing:2px;
 }
-.logo span{color:#ed1930}
+.logo span{color:var(--red)}
 .subtitle{
-  text-align:center;color:#aaa;
-  margin-top:12px;line-height:1.5;
+ color:var(--muted);
+ text-align:center;
+ margin:12px 0;
+ line-height:1.5;
 }
 .card{
-  background:#171717;border:1px solid #303030;
-  border-radius:20px;padding:25px;margin-top:25px;
+ background:var(--panel);
+ border:1px solid #303030;
+ border-radius:17px;
+ padding:22px;
+ margin-top:17px;
 }
-h2{font-size:24px;margin-bottom:10px}
-.description{color:#aaa;line-height:1.5}
-label{
-  display:block;margin:17px 0 8px;
-  color:#ddd;font-size:14px;
-}
+h2{font-size:23px;margin-bottom:10px}
+h3{font-size:17px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;margin:15px 0 7px;font-size:14px}
 input{
-  width:100%;padding:15px;border-radius:10px;
-  border:1px solid #444;background:#090909;
-  color:white;font-size:16px;outline:none;
+ width:100%;
+ padding:14px;
+ border:1px solid #444;
+ border-radius:9px;
+ background:#090909;
+ color:white;
+ font-size:16px;
+ outline:none;
 }
-input:focus{border-color:#ed1930}
+input:focus{border-color:var(--red)}
 button{
-  width:100%;padding:15px;margin-top:14px;
-  border:0;border-radius:10px;
-  background:#e50920;color:white;
-  font-weight:bold;font-size:15px;
-  cursor:pointer;
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ background:var(--red);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
 }
-button:disabled{opacity:.6;cursor:wait}
+button:disabled{opacity:.5}
+.full{width:100%;margin-top:13px}
 .secondary{background:#292929}
-.message{
-  margin-top:14px;font-size:14px;
-  line-height:1.5;overflow-wrap:anywhere;
+.message{font-size:13px;margin-top:12px;line-height:1.5}
+.error{color:#ff6978}
+.success{color:var(--green)}
+.link{color:#ff4658;text-decoration:underline;cursor:pointer}
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:20px;
 }
-.error{color:#ff6878}
-.success{color:#55dc91}
-.link{
-  color:#ff4054;font-weight:bold;
-  cursor:pointer;text-decoration:underline;
-}
-.small{
-  color:#aaa;text-align:center;
-  font-size:14px;margin-top:19px;
-}
-.dashboard-title{
-  font-size:26px;margin:25px 0 10px;
-}
+.header .logo{font-size:23px}
+.header button{background:#292929;padding:10px 14px}
 .balance{
-  background:linear-gradient(135deg,#a90016,#ed1930);
-  padding:25px;border-radius:16px;margin-top:20px;
+ background:linear-gradient(130deg,#9c0016,#e50920);
+ padding:24px;
+ border-radius:17px;
+ margin:15px 0;
 }
-.balance h2{font-size:32px;margin-top:10px}
+.balance small{opacity:.8}
+.balance h1{font-size:35px;margin:12px 0}
+.balance button{background:white;color:#a80017;padding:9px 13px}
+.actions{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:15px 0;
+}
+.action{
+ background:#191919;
+ border:1px solid #333;
+ padding:18px 5px;
+ text-align:center;
+ min-height:90px;
+}
+.action span{display:block;font-size:25px;margin-bottom:8px}
+.action:active{background:#333}
+.row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.goalbar{
+ height:9px;
+ background:#333;
+ border-radius:20px;
+ overflow:hidden;
+ margin:13px 0;
+}
+.goalbar div{
+ height:100%;
+ width:0;
+ background:var(--red);
+}
+.history-item{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:13px 0;
+ border-bottom:1px solid #333;
+}
+.history-item:last-child{border:0}
+.positive{color:var(--green)}
+.negative{color:#ff5264}
+.empty{text-align:center;color:#888;padding:18px}
 .notice{
-  color:#aaa;font-size:12px;
-  line-height:1.5;margin-top:20px;
+ padding:12px;
+ background:#29200d;
+ border:1px solid #55401a;
+ color:#ffdc94;
+ border-radius:10px;
+ font-size:12px;
+ line-height:1.5;
+ margin-top:16px;
 }
-@keyframes entrada{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
+.loading{text-align:center;color:#aaa;padding:25px}
+@media(max-width:450px){
+ .screen{padding:14px}
+ .balance h1{font-size:30px}
+ .actions{gap:6px}
+ .action{font-size:12px}
+ .header .logo{font-size:19px}
 }
-.container{animation:entrada .5s ease}
 </style>
 </head>
 
 <body>
 
-<!-- TELA INICIAL -->
-<section id="inicio" class="screen active">
-  <div class="container">
-    <div class="logo">AB <span>FINANCE</span></div>
-    <p class="subtitle">
-      Organize seu dinheiro.<br>
-      Planeje seu futuro.
-    </p>
-
-    <div class="card">
-      <h2>Bem-vindo!</h2>
-      <p class="description">
-        Acesse sua conta ou crie uma nova para começar.
-      </p>
-
-      <button id="irLogin">ACESSAR CONTA</button>
-      <button id="irCadastro" class="secondary">CRIAR CONTA</button>
-    </div>
-  </div>
+<!-- CARREGAMENTO -->
+<section id="carregando" class="screen active">
+ <div class="container auth">
+  <div class="logo">AB <span>FINANCE</span></div>
+  <p class="loading" id="status">Carregando aplicativo...</p>
+ </div>
 </section>
 
-<!-- TELA DE LOGIN -->
+<!-- INÍCIO -->
+<section id="inicio" class="screen">
+ <div class="container auth">
+  <div class="logo">AB <span>FINANCE</span></div>
+  <p class="subtitle">Organize seu dinheiro. Planeje seu futuro.</p>
+  <div class="card">
+   <h2>Bem-vindo!</h2>
+   <p class="muted">Acesse sua conta ou crie uma nova.</p>
+   <button class="full" id="irLogin">ACESSAR CONTA</button>
+   <button class="full secondary" id="irCadastro">CRIAR CONTA</button>
+  </div>
+ </div>
+</section>
+
+<!-- LOGIN -->
 <section id="login" class="screen">
-  <div class="container">
-    <div class="logo">AB <span>FINANCE</span></div>
-
-    <div class="card">
-      <h2>Entrar na conta</h2>
-      <p class="description">Digite seus dados de acesso.</p>
-
-      <form id="formLogin">
-        <label for="loginEmail">E-mail</label>
-        <input id="loginEmail" type="email"
-          autocomplete="email" required placeholder="seu@email.com">
-
-        <label for="loginSenha">Senha</label>
-        <input id="loginSenha" type="password"
-          autocomplete="current-password" required placeholder="Sua senha">
-
-        <button id="botaoLogin" type="submit">ACESSAR CONTA</button>
-      </form>
-
-      <div id="mensagemLogin" class="message"></div>
-
-      <p class="small">
-        Ainda não tem conta?
-        <span class="link" id="linkCadastro">Criar conta</span>
-      </p>
-
-      <button class="secondary" id="voltarLogin">VOLTAR</button>
-    </div>
+ <div class="container auth">
+  <div class="logo">AB <span>FINANCE</span></div>
+  <div class="card">
+   <h2>Entrar na conta</h2>
+   <form id="formLogin">
+    <label>E-mail</label>
+    <input id="loginEmail" type="email" autocomplete="email" required>
+    <label>Senha</label>
+    <input id="loginSenha" type="password" autocomplete="current-password" required>
+    <button class="full" id="botaoLogin" type="submit">ACESSAR CONTA</button>
+   </form>
+   <div id="mensagemLogin" class="message"></div>
+   <p class="muted" style="text-align:center;margin-top:15px">
+    Não tem conta? <span class="link" id="linkCadastro">Criar conta</span>
+   </p>
+   <button class="full secondary" id="voltarLogin">VOLTAR</button>
   </div>
+ </div>
 </section>
 
-<!-- TELA DE CADASTRO -->
+<!-- CADASTRO -->
 <section id="cadastro" class="screen">
-  <div class="container">
-    <div class="logo">AB <span>FINANCE</span></div>
-
-    <div class="card">
-      <h2>Criar conta</h2>
-      <p class="description">Cadastre seus dados para começar.</p>
-
-      <form id="formCadastro">
-        <label for="cadNome">Nome</label>
-        <input id="cadNome" type="text"
-          maxlength="40" required placeholder="Seu nome">
-
-        <label for="cadEmail">E-mail</label>
-        <input id="cadEmail" type="email"
-          autocomplete="email" required placeholder="seu@email.com">
-
-        <label for="cadSenha">Senha</label>
-        <input id="cadSenha" type="password"
-          minlength="6" autocomplete="new-password"
-          required placeholder="Mínimo de 6 caracteres">
-
-        <button id="botaoCadastro" type="submit">CRIAR CONTA</button>
-      </form>
-
-      <div id="mensagemCadastro" class="message"></div>
-
-      <p class="small">
-        Já tem conta?
-        <span class="link" id="linkLogin">Entrar</span>
-      </p>
-
-      <button class="secondary" id="voltarCadastro">VOLTAR</button>
-    </div>
+ <div class="container auth">
+  <div class="logo">AB <span>FINANCE</span></div>
+  <div class="card">
+   <h2>Criar conta</h2>
+   <form id="formCadastro">
+    <label>Nome</label>
+    <input id="cadNome" maxlength="40" required>
+    <label>E-mail</label>
+    <input id="cadEmail" type="email" autocomplete="email" required>
+    <label>Senha (mínimo 6 caracteres)</label>
+    <input id="cadSenha" type="password" minlength="6" autocomplete="new-password" required>
+    <button class="full" id="botaoCadastro" type="submit">CRIAR CONTA</button>
+   </form>
+   <div id="mensagemCadastro" class="message"></div>
+   <p class="muted" style="text-align:center;margin-top:15px">
+    Já tem conta? <span class="link" id="linkLogin">Entrar</span>
+   </p>
+   <button class="full secondary" id="voltarCadastro">VOLTAR</button>
   </div>
+ </div>
 </section>
 
-<!-- PAINEL APÓS LOGIN -->
+<!-- PAINEL -->
 <section id="painel" class="screen">
-  <div class="container">
-    <div class="logo">AB <span>FINANCE</span></div>
-
-    <div class="card">
-      <h2 class="dashboard-title">Acesso confirmado!</h2>
-      <p class="description" id="nomeUsuario">
-        Bem-vindo ao AB FINANCE.
-      </p>
-
-      <div class="balance">
-        <p>AB FINANCE</p>
-        <h2>Olá!</h2>
-        <p>Seu acesso foi realizado com sucesso.</p>
-      </div>
-
-      <p class="notice">
-        Esta é a primeira versão do painel. O saldo e as operações
-        financeiras serão integrados na próxima etapa.
-      </p>
-
-      <button id="botaoSair">SAIR DA CONTA</button>
-    </div>
+ <div class="container">
+  <div class="header">
+   <div class="logo">AB <span>FINANCE</span></div>
+   <button id="sair">SAIR ↗</button>
   </div>
+
+  <p class="muted" id="saudacao">Bem-vindo!</p>
+
+  <div class="balance">
+   <small>SALDO VIRTUAL</small>
+   <h1 id="saldo">R$ 0,00</h1>
+   <button id="ocultarSaldo">OCULTAR SALDO</button>
+  </div>
+
+  <h3>Minhas operações</h3>
+  <div class="actions">
+   <button class="action" id="guardar"><span>＋</span>Guardar</button>
+   <button class="action" id="pix"><span>◇</span>PIX demo</button>
+   <button class="action" id="retirar"><span>－</span>Retirar</button>
+  </div>
+
+  <div class="card">
+   <div class="row">
+    <h3>Minha meta</h3>
+    <button id="editarMeta" style="padding:9px 12px">EDITAR</button>
+   </div>
+   <p id="nomeMeta" style="margin-top:13px">Minha primeira meta</p>
+   <div class="goalbar"><div id="barraMeta"></div></div>
+   <div class="row muted">
+    <span id="progressoMeta">R$ 0,00 guardados</span>
+    <span id="valorMeta">Meta: R$ 0,00</span>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="row">
+    <h3>Movimentações recentes</h3>
+    <button id="verHistorico" class="secondary" style="padding:9px 12px">VER TUDO</button>
+   </div>
+   <div id="listaHistorico"></div>
+  </div>
+
+  <div class="notice">
+   AB FINANCE é um organizador financeiro demonstrativo.
+   O saldo é virtual e fica salvo neste navegador.
+   O PIX é apenas uma simulação. Nenhuma transferência real é realizada.
+  </div>
+ </div>
+</section>
+
+<!-- GUARDAR / RETIRAR -->
+<section id="operacao" class="screen">
+ <div class="container auth">
+  <div class="logo">AB <span>FINANCE</span></div>
+  <div class="card">
+   <h2 id="tituloOperacao">Guardar dinheiro</h2>
+   <p class="muted" id="descricaoOperacao"></p>
+   <label>Valor em reais</label>
+   <input id="valorOperacao" type="number" min="0.01" step="0.01" placeholder="0,00">
+   <button class="full" id="confirmarOperacao">CONFIRMAR</button>
+   <div id="erroOperacao" class="message error"></div>
+   <button class="full secondary" id="cancelarOperacao">VOLTAR</button>
+  </div>
+ </div>
+</section>
+
+<!-- PIX -->
+<section id="pixTela" class="screen">
+ <div class="container auth">
+  <div class="logo">AB <span>FINANCE</span></div>
+  <div class="card">
+   <h2>PIX demonstrativo</h2>
+   <p class="muted">Simule uma saída de dinheiro virtual.</p>
+   <label>Nome do destinatário</label>
+   <input id="pixNome" placeholder="Nome fictício">
+   <label>Chave fictícia</label>
+   <input id="pixChave" placeholder="Chave de demonstração">
+   <label>Valor</label>
+   <input id="pixValor" type="number" min="0.01" step="0.01" placeholder="0,00">
+   <div class="notice">Não envia PIX real nem transfere dinheiro para outra pessoa.</div>
+   <button class="full" id="confirmarPix">SIMULAR PIX</button>
+   <div id="erroPix" class="message error"></div>
+   <button class="full secondary" id="cancelarPix">VOLTAR</button>
+  </div>
+ </div>
+</section>
+
+<!-- META -->
+<section id="metaTela" class="screen">
+ <div class="container auth">
+  <div class="logo">AB <span>FINANCE</span></div>
+  <div class="card">
+   <h2>Minha meta</h2>
+   <label>Nome do objetivo</label>
+   <input id="metaNome" maxlength="45" placeholder="Exemplo: Meu objetivo">
+   <label>Valor desejado</label>
+   <input id="metaValor" type="number" min="0.01" step="0.01" placeholder="1000">
+   <button class="full" id="salvarMeta">SALVAR META</button>
+   <div id="erroMeta" class="message error"></div>
+   <button class="full secondary" id="cancelarMeta">VOLTAR</button>
+  </div>
+ </div>
+</section>
+
+<!-- HISTÓRICO -->
+<section id="historico" class="screen">
+ <div class="container">
+  <div class="header">
+   <div class="logo">AB <span>FINANCE</span></div>
+   <button id="voltarPainel" class="secondary">VOLTAR</button>
+  </div>
+  <div class="card">
+   <h2>Histórico completo</h2>
+   <div id="historicoCompleto"></div>
+  </div>
+ </div>
 </section>
 
 <script type="module">
-
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  updateProfile,
-  onAuthStateChanged,
-  signOut
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ updateProfile,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-/* FIREBASE DO PROJETO SAVE */
-const firebaseConfig = {
-  apiKey: "AIzaSyDfytdaBa5XClANFDGI5GDhAwKsjPP_2Tg",
-  authDomain: "save-app-4c67d.firebaseapp.com",
-  projectId: "save-app-4c67d",
-  storageBucket: "save-app-4c67d.firebasestorage.app",
-  messagingSenderId: "887018738987",
-  appId: "1:887018738987:web:1153cc6caa390b11f1e16e",
-  measurementId: "G-DKBB8T0Q4X"
+/* CONFIGURAÇÃO FIREBASE */
+const firebaseConfig={
+ apiKey:"AIzaSyDfytdaBa5XClANFDGI5GDhAwKsjPP_2Tg",
+ authDomain:"save-app-4c67d.firebaseapp.com",
+ projectId:"save-app-4c67d",
+ storageBucket:"save-app-4c67d.firebasestorage.app",
+ messagingSenderId:"887018738987",
+ appId:"1:887018738987:web:1153cc6caa390b11f1e16e",
+ measurementId:"G-DKBB8T0Q4X"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const $=id=>document.getElementById(id);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
 
-/* NAVEGAÇÃO ENTRE TELAS */
+let usuario=null;
+let operacaoAtual="guardar";
+let saldoVisivel=true;
 
-const telas = document.querySelectorAll(".screen");
+let dados={
+ saldo:0,
+ meta:0,
+ nomeMeta:"Minha primeira meta",
+ historico:[]
+};
 
-function abrirTela(nome){
-  telas.forEach(tela => tela.classList.remove("active"));
-  document.getElementById(nome).classList.add("active");
+function tela(id){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+ const destino=$(id);
+ if(destino)destino.classList.add("active");
 }
 
-document.getElementById("irLogin").addEventListener("click",()=>{
-  document.getElementById("mensagemLogin").textContent="";
-  abrirTela("login");
-});
+function reais(valor){
+ return Number(valor||0).toLocaleString("pt-BR",{
+  style:"currency",
+  currency:"BRL"
+ });
+}
 
-document.getElementById("irCadastro").addEventListener("click",()=>{
-  document.getElementById("mensagemCadastro").textContent="";
-  abrirTela("cadastro");
-});
+function chave(){
+ return "ab_finance_"+usuario.uid;
+}
 
-document.getElementById("voltarLogin").addEventListener("click",()=>{
-  abrirTela("inicio");
-});
+function salvar(){
+ if(!usuario)return;
+ localStorage.setItem(chave(),JSON.stringify(dados));
+}
 
-document.getElementById("voltarCadastro").addEventListener("click",()=>{
-  abrirTela("inicio");
-});
+function carregar(){
+ try{
+  const salvo=localStorage.getItem(chave());
+  const d=salvo?JSON.parse(salvo):{};
 
-document.getElementById("linkCadastro").addEventListener("click",()=>{
-  document.getElementById("mensagemCadastro").textContent="";
-  abrirTela("cadastro");
-});
-
-document.getElementById("linkLogin").addEventListener("click",()=>{
-  document.getElementById("mensagemLogin").textContent="";
-  abrirTela("login");
-});
-
-/* MENSAGENS DE ERRO */
-
-function mensagemErro(erro){
-  const erros = {
-    "auth/invalid-email":"E-mail inválido.",
-    "auth/user-not-found":"Conta não encontrada.",
-    "auth/wrong-password":"Senha incorreta.",
-    "auth/invalid-credential":"E-mail ou senha incorretos.",
-    "auth/email-already-in-use":"Este e-mail já está cadastrado. Tente acessar sua conta.",
-    "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
-    "auth/network-request-failed":"Verifique sua conexão com a internet.",
-    "auth/operation-not-allowed":"Ative E-mail/senha no Firebase.",
-    "auth/unauthorized-domain":"Este domínio não está autorizado no Firebase.",
-    "auth/too-many-requests":"Muitas tentativas. Aguarde um pouco."
+  dados={
+   saldo:Number(d.saldo)||0,
+   meta:Number(d.meta)||0,
+   nomeMeta:d.nomeMeta||"Minha primeira meta",
+   historico:Array.isArray(d.historico)?d.historico:[]
   };
-
-  return erros[erro.code] || "Não foi possível concluir: " + erro.code;
+ }catch(e){
+  dados={
+   saldo:0,
+   meta:0,
+   nomeMeta:"Minha primeira meta",
+   historico:[]
+  };
+ }
+ salvar();
 }
+
+function registrar(tipo,valor,descricao){
+ dados.historico.unshift({
+  id:Date.now(),
+  tipo,
+  valor,
+  descricao,
+  data:new Date().toLocaleString("pt-BR")
+ });
+ dados.historico=dados.historico.slice(0,100);
+ salvar();
+}
+
+function atualizar(){
+ if(!usuario)return;
+
+ $("saudacao").textContent=
+  "Olá, "+(usuario.displayName||usuario.email)+"!";
+
+ $("saldo").textContent=
+  saldoVisivel?reais(dados.saldo):"••••••";
+
+ $("ocultarSaldo").textContent=
+  saldoVisivel?"OCULTAR SALDO":"MOSTRAR SALDO";
+
+ $("nomeMeta").textContent=dados.nomeMeta;
+ $("progressoMeta").textContent=
+  reais(dados.saldo)+" no saldo virtual";
+ $("valorMeta").textContent=
+  "Meta: "+reais(dados.meta);
+
+ const percentual=dados.meta>0
+  ?Math.min(dados.saldo/dados.meta*100,100):0;
+
+ $("barraMeta").style.width=percentual+"%";
+
+ desenharHistorico("listaHistorico",5);
+}
+
+function desenharHistorico(id,limite){
+ const local=$(id);
+ local.innerHTML="";
+
+ const lista=limite
+  ?dados.historico.slice(0,limite)
+  :dados.historico;
+
+ if(!lista.length){
+  local.innerHTML=
+   '<div class="empty">Nenhuma movimentação ainda.</div>';
+  return;
+ }
+
+ lista.forEach(item=>{
+  const entrada=item.tipo==="Entrada";
+  const linha=document.createElement("div");
+  linha.className="history-item";
+
+  const esquerda=document.createElement("div");
+  const titulo=document.createElement("b");
+  titulo.textContent=item.descricao;
+
+  const data=document.createElement("div");
+  data.className="muted";
+  data.textContent=item.data;
+
+  esquerda.append(titulo,data);
+
+  const valor=document.createElement("b");
+  valor.className=entrada?"positive":"negative";
+  valor.textContent=(entrada?"+":"-")+reais(item.valor);
+
+  linha.append(esquerda,valor);
+  local.append(linha);
+ });
+}
+
+function abrirOperacao(tipo){
+ operacaoAtual=tipo;
+
+ $("tituloOperacao").textContent=
+  tipo==="guardar"?"Guardar dinheiro":"Retirar dinheiro";
+
+ $("descricaoOperacao").textContent=
+  tipo==="guardar"
+  ?"Adicione um valor ao seu saldo virtual."
+  :"Retire um valor do seu saldo virtual.";
+
+ $("valorOperacao").value="";
+ $("erroOperacao").textContent="";
+ tela("operacao");
+}
+
+/* NAVEGAÇÃO */
+$("irLogin").onclick=()=>tela("login");
+$("irCadastro").onclick=()=>tela("cadastro");
+$("voltarLogin").onclick=()=>tela("inicio");
+$("voltarCadastro").onclick=()=>tela("inicio");
+$("linkCadastro").onclick=()=>tela("cadastro");
+$("linkLogin").onclick=()=>tela("login");
 
 /* CADASTRO */
+$("formCadastro").addEventListener("submit",async e=>{
+ e.preventDefault();
 
-document.getElementById("formCadastro")
-.addEventListener("submit",async(event)=>{
-  event.preventDefault();
+ const nome=$("cadNome").value.trim();
+ const email=$("cadEmail").value.trim();
+ const senha=$("cadSenha").value;
+ const botao=$("botaoCadastro");
+ const msg=$("mensagemCadastro");
 
-  const nome = document.getElementById("cadNome").value.trim();
-  const email = document.getElementById("cadEmail").value.trim();
-  const senha = document.getElementById("cadSenha").value;
+ botao.disabled=true;
+ botao.textContent="CRIANDO...";
+ msg.textContent="";
 
-  const botao = document.getElementById("botaoCadastro");
-  const mensagem = document.getElementById("mensagemCadastro");
+ try{
+  const cred=await createUserWithEmailAndPassword(
+   auth,email,senha
+  );
 
-  if(nome.length < 2){
-    mensagem.className="message error";
-    mensagem.textContent="Digite um nome válido.";
-    return;
-  }
-
-  botao.disabled=true;
-  botao.textContent="CRIANDO CONTA...";
-  mensagem.textContent="Conectando ao Firebase...";
-
-  try{
-    const resultado = await createUserWithEmailAndPassword(
-      auth,email,senha
-    );
-
-    await updateProfile(resultado.user,{
-      displayName:nome
-    });
-
-    mensagem.className="message success";
-    mensagem.textContent="Conta criada com sucesso!";
-
-    // O Firebase também mantém o usuário autenticado.
-    abrirTela("painel");
-
-  }catch(erro){
-    mensagem.className="message error";
-    mensagem.textContent=mensagemErro(erro);
-  }finally{
-    botao.disabled=false;
-    botao.textContent="CRIAR CONTA";
-  }
+  await updateProfile(cred.user,{displayName:nome});
+ }catch(erro){
+  msg.className="message error";
+  msg.textContent=traduzir(erro);
+ }finally{
+  botao.disabled=false;
+  botao.textContent="CRIAR CONTA";
+ }
 });
 
 /* LOGIN */
+$("formLogin").addEventListener("submit",async e=>{
+ e.preventDefault();
 
-document.getElementById("formLogin")
-.addEventListener("submit",async(event)=>{
-  event.preventDefault();
+ const botao=$("botaoLogin");
+ botao.disabled=true;
+ botao.textContent="ACESSANDO...";
+ $("mensagemLogin").textContent="";
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const senha = document.getElementById("loginSenha").value;
-
-  const botao = document.getElementById("botaoLogin");
-  const mensagem = document.getElementById("mensagemLogin");
-
-  botao.disabled=true;
-  botao.textContent="ACESSANDO...";
-  mensagem.className="message";
-  mensagem.textContent="Verificando sua conta...";
-
-  try{
-    await signInWithEmailAndPassword(auth,email,senha);
-
-    mensagem.className="message success";
-    mensagem.textContent="Login realizado com sucesso!";
-
-    // A mudança de autenticação abre o painel.
-
-  }catch(erro){
-    mensagem.className="message error";
-    mensagem.textContent=mensagemErro(erro);
-  }finally{
-    botao.disabled=false;
-    botao.textContent="ACESSAR CONTA";
-  }
+ try{
+  await signInWithEmailAndPassword(
+   auth,
+   $("loginEmail").value.trim(),
+   $("loginSenha").value
+  );
+ }catch(erro){
+  $("mensagemLogin").className="message error";
+  $("mensagemLogin").textContent=traduzir(erro);
+ }finally{
+  botao.disabled=false;
+  botao.textContent="ACESSAR CONTA";
+ }
 });
 
-/* ESTADO DA CONTA */
+function traduzir(erro){
+ const mensagens={
+  "auth/email-already-in-use":"Este e-mail já está cadastrado.",
+  "auth/invalid-email":"E-mail inválido.",
+  "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
+  "auth/invalid-credential":"E-mail ou senha incorretos.",
+  "auth/user-not-found":"Conta não encontrada.",
+  "auth/wrong-password":"Senha incorreta.",
+  "auth/network-request-failed":"Verifique sua internet.",
+  "auth/operation-not-allowed":"Ative E-mail/senha no Firebase.",
+  "auth/unauthorized-domain":"Domínio não autorizado no Firebase.",
+  "auth/too-many-requests":"Muitas tentativas. Aguarde um pouco."
+ };
+ return mensagens[erro.code]||"Erro: "+erro.code;
+}
 
-onAuthStateChanged(auth,(usuario)=>{
-  if(usuario){
-    document.getElementById("nomeUsuario").textContent =
-      "Bem-vindo, " +
-      (usuario.displayName || usuario.email) +
-      "! Sua conta está conectada.";
+/* GUARDAR E RETIRAR */
+$("guardar").onclick=()=>abrirOperacao("guardar");
+$("retirar").onclick=()=>abrirOperacao("retirar");
+$("cancelarOperacao").onclick=()=>tela("painel");
 
-    abrirTela("painel");
-  }else{
-    abrirTela("inicio");
-  }
-});
+$("confirmarOperacao").onclick=()=>{
+ const valor=Number($("valorOperacao").value);
+ const erro=$("erroOperacao");
+
+ if(!Number.isFinite(valor)||valor<=0){
+  erro.textContent="Digite um valor válido.";
+  return;
+ }
+
+ if(operacaoAtual==="retirar"&&valor>dados.saldo){
+  erro.textContent="Saldo virtual insuficiente.";
+  return;
+ }
+
+ if(operacaoAtual==="guardar"){
+  dados.saldo+=valor;
+  registrar("Entrada",valor,"Dinheiro guardado");
+ }else{
+  dados.saldo-=valor;
+  registrar("Saída",valor,"Retirada virtual");
+ }
+
+ atualizar();
+ tela("painel");
+};
+
+/* PIX DEMONSTRATIVO */
+$("pix").onclick=()=>{
+ $("pixNome").value="";
+ $("pixChave").value="";
+ $("pixValor").value="";
+ $("erroPix").textContent="";
+ tela("pixTela");
+};
+
+$("cancelarPix").onclick=()=>tela("painel");
+
+$("confirmarPix").onclick=()=>{
+ const nome=$("pixNome").value.trim();
+ const chavePix=$("pixChave").value.trim();
+ const valor=Number($("pixValor").value);
+ const erro=$("erroPix");
+
+ if(!nome||!chavePix){
+  erro.textContent="Preencha o nome e a chave fictícia.";
+  return;
+ }
+
+ if(!Number.isFinite(valor)||valor<=0){
+  erro.textContent="Digite um valor válido.";
+  return;
+ }
+
+ if(valor>dados.saldo){
+  erro.textContent="Saldo virtual insuficiente.";
+  return;
+ }
+
+ dados.saldo-=valor;
+ registrar("Saída",valor,"PIX demonstrativo para "+nome);
+
+ $("pixNome").value="";
+ $("pixChave").value="";
+ $("pixValor").value="";
+
+ atualizar();
+ tela("painel");
+};
+
+/* METAS */
+$("editarMeta").onclick=()=>{
+ $("metaNome").value=dados.nomeMeta;
+ $("metaValor").value=dados.meta||"";
+ $("erroMeta").textContent="";
+ tela("metaTela");
+};
+
+$("cancelarMeta").onclick=()=>tela("painel");
+
+$("salvarMeta").onclick=()=>{
+ const nome=$("metaNome").value.trim();
+ const valor=Number($("metaValor").value);
+
+ if(!nome){
+  $("erroMeta").textContent="Digite o nome da meta.";
+  return;
+ }
+
+ if(!Number.isFinite(valor)||valor<=0){
+  $("erroMeta").textContent="Digite um valor válido.";
+  return;
+ }
+
+ dados.nomeMeta=nome;
+ dados.meta=valor;
+
+ salvar();
+ atualizar();
+ tela("painel");
+};
+
+/* HISTÓRICO */
+$("verHistorico").onclick=()=>{
+ desenharHistorico("historicoCompleto");
+ tela("historico");
+};
+
+$("voltarPainel").onclick=()=>tela("painel");
+
+/* SALDO */
+$("ocultarSaldo").onclick=()=>{
+ saldoVisivel=!saldoVisivel;
+ atualizar();
+};
 
 /* SAIR */
+$("sair").onclick=async()=>{
+ try{
+  await signOut(auth);
+ }catch(e){
+  alert("Não foi possível sair. Tente novamente.");
+ }
+};
 
-document.getElementById("botaoSair").addEventListener("click",async()=>{
-  try{
-    await signOut(auth);
-    abrirTela("inicio");
-  }catch(erro){
-    alert("Não foi possível sair da conta. Tente novamente.");
-  }
+/* AUTENTICAÇÃO */
+onAuthStateChanged(auth,novoUsuario=>{
+ usuario=novoUsuario;
+
+ if(usuario){
+  carregar();
+  atualizar();
+  tela("painel");
+ }else{
+  tela("inicio");
+ }
 });
 
+/* ERROS VISÍVEIS */
+window.addEventListener("error",evento=>{
+ $("status").textContent=
+  "Erro ao carregar: "+evento.message;
+});
+
+window.addEventListener("unhandledrejection",evento=>{
+ $("status").textContent=
+  "Falha na conexão ou no carregamento do aplicativo.";
+});
 </script>
+
 </body>
-</html>
+     </html>
+  
